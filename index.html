@@ -543,16 +543,28 @@ footer .fend::after{content:"\203A";font-size:22px;margin-left:10px}
 /* Esteiras horizontais dos exemplos de recursos */
 #recursos .feat{min-width:0}
 #recursos .elisio-belt{width:100%;min-width:0;height:196px;display:flex;align-items:center;overflow:hidden;align-self:stretch;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
-#recursos .elisio-belt-track{display:flex;width:max-content;flex:none;animation:elisio-belt-scroll 24s linear infinite;will-change:transform}
+#recursos .elisio-belt-track{display:flex;width:max-content;flex:none;animation:elisio-belt-scroll 24s linear infinite;will-change:transform;animation-play-state:running}
 #recursos .elisio-belt .mini{display:flex;flex:none;align-items:stretch;gap:12px;width:max-content;height:auto;overflow:visible;margin:0;padding:0 12px 0 0}
 #recursos .elisio-belt .mini li{width:172px;min-height:118px;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:14px 10px;border:0;border-radius:18px;background:var(--soft);margin:0;opacity:1;font-weight:600}
 #recursos .elisio-belt .mini .pill{white-space:nowrap}
 #recursos .elisio-belt .mini .dn2{flex:none}
 #recursos .elisio-belt .mini .fi{width:23px;height:23px}
 #recursos .cofre-n .alca{transform:none}
-#recursos .elisio-belt:hover .elisio-belt-track,#recursos .elisio-belt:focus-within .elisio-belt-track{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){#recursos .elisio-belt:hover .elisio-belt-track,#recursos .elisio-belt:focus-within .elisio-belt-track{animation-play-state:paused}}
 @keyframes elisio-belt-scroll{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){#recursos .elisio-belt{overflow-x:auto;mask-image:none}#recursos .elisio-belt-track{animation:none}#recursos .elisio-belt .mini[aria-hidden=true]{display:none}}
+</style>
+<style>
+@media(max-width:600px){
+ .fab{visibility:hidden;pointer-events:none;opacity:0;transform:translate3d(-50%,140%,0);transition:opacity .18s ease,transform .25s ease;touch-action:manipulation}
+ .fab.show:not(.atend){visibility:visible;pointer-events:auto;opacity:1;transform:translate3d(-50%,0,0)}
+ .fab.atend{visibility:hidden;pointer-events:none;opacity:0}
+ #diagnostico{scroll-margin-top:16px}
+ #recursos .elisio-belt-track{animation-play-state:running;flex-shrink:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ #recursos .elisio-belt-track{animation:elisio-belt-scroll 24s linear infinite}
+}
 </style>
 </head>
 <body>
@@ -881,7 +893,7 @@ document.querySelectorAll(".swipebar").forEach(bar=>{const g=bar.previousElement
 const mk=()=>{io&&io.disconnect();hit.clear();fab.classList.remove("covering");const band=innerWidth<=600?96:110,top=Math.max(0,(innerHeight||800)-band);
 io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?hit.add(e.target):hit.delete(e.target));fab.classList.toggle("covering",hit.size>0)},{rootMargin:"-"+top+"px 0px 0px 0px"});
 /* no celular o botão só aparece nos espaços vazios: some sobre qualquer texto, card, cena ou botão */
-const mob=innerWidth<=600;
+const mob=innerWidth<=600;if(mob)return;
 document.querySelectorAll(mob?"main h1,main h2,main h3,main h4,main p,main li,main .kicker,main .card,main .btn,main .btn-outline,main .dn,main button,main input,main label,main summary,main .orb,main .tile2,main .tile,main img,main elisio-cena,main elisio-guarda,main elisio-plano,main .verse text,main [data-p=dog],main .hand,main .stats,main .figs,main .vault,main .qrbox,main figure,main table,main #recursos,footer .fend,footer .fart,footer .wrap>div,footer .cred":"main h1,main h2,main h3,main .btn,main button,main input,main .see,main a.more,main .tile2 strong,footer .fend").forEach(el=>{if(!el.closest(".fab")&&(mob||!el.closest(".why")))io.observe(el)})};
 mk();let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(mk,200)})})();
 
@@ -912,7 +924,7 @@ if("IntersectionObserver"in window)new IntersectionObserver(es=>{const v=es[es.l
 }
 }
 </script>
-<script src="elisio-cena.js?v=4" defer></script><script src="elisio-verso.js?v=1" defer></script><script src="elisio-guarda.js?v=1" defer></script><script src="elisio-plano.js?v=1" defer></script>
+<script src="elisio-cena.js?v=4" defer></script><script src="elisio-verso.js?v=2" defer></script><script src="elisio-guarda.js?v=1" defer></script><script src="elisio-plano.js?v=1" defer></script>
 <script>
 {/* luz que acompanha o cursor dentro dos cards */
 if(matchMedia("(hover:hover) and (pointer:fine)").matches)document.querySelectorAll(".orb,.feat,.plan").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true}));
@@ -935,5 +947,10 @@ st.forEach(s=>{all.forEach(x=>x.classList.toggle("on",x===s));s.style.animation=
 all.forEach(x=>x.classList.toggle("on",cur.includes(x)));box.style.setProperty("--stepH",m+"px")};
 let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(fit,150)});(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);fit()})();</script>
 
+<script>
+(()=>{if(!matchMedia("(max-width:600px), (pointer:coarse)").matches)return;
+document.addEventListener("click",e=>{const a=e.target.closest('a[href="#diagnostico"]');if(!a)return;const target=document.getElementById("diagnostico");if(!target)return;e.preventDefault();const h=document.querySelector("header.nav");if(h){h.classList.remove("open");const b=h.querySelector(".burger");if(b)b.setAttribute("aria-expanded","false")}const fab=document.getElementById("fab");if(fab)fab.classList.remove("show","covering");history.replaceState(null,"","#diagnostico");requestAnimationFrame(()=>target.scrollIntoView({block:"start",behavior:"auto"}));});
+})();
+</script>
 </body>
 </html>
