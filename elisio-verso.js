@@ -19,10 +19,10 @@
       this.sec = this.closest("section") || this;
       this.last = null; this.idle = 0; this.mode = "";
       const req = () => { if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = 0; this.up(); }); };
-      document.addEventListener("scroll", req, {passive:true, capture:true});
+      window.addEventListener("scroll", req, {passive:true}); document.addEventListener("scroll", req, {passive:true, capture:true});
       addEventListener("resize", req); addEventListener("touchmove", req, {passive:true});
-      const loop = () => { if (!this.vis) return; this.up(); requestAnimationFrame(loop); };
-      new IntersectionObserver(es => { this.vis = es[0].isIntersecting; if (this.vis) requestAnimationFrame(loop); }).observe(this.sec);
+      const loop = () => { this.loopId=0; if (!this.vis) return; this.up(); this.loopId=requestAnimationFrame(loop); };
+      new IntersectionObserver(es => { this.vis = es[0].isIntersecting; if (this.vis && !this.loopId) this.loopId=requestAnimationFrame(loop); }).observe(this.sec);
       (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => this.up());
       const t = new URLSearchParams(location.search).get("elisio_p"); if (t !== null) this.fixed = +t;
       this.up();
@@ -43,7 +43,7 @@
       let p;
       if (this.fixed !== undefined) p = this.fixed;
       else { const r = this.sec.getBoundingClientRect(), vh = innerHeight || document.documentElement.clientHeight; p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))); }
-      const T = this.tp.getComputedTextLength();
+      const br0=this.svgEl.getBoundingClientRect(); if (!br0.width) return; const measured=this.tp.getComputedTextLength(); const T=measured>0?measured:(this.lastTextLength||680); if(measured>0)this.lastTextLength=measured;
       // p=0: frase já quase toda na tela e o Elísio sentado no fim dela; rolando, ele corre e leva a frase para fora pela direita
       const br = this.svgEl.getBoundingClientRect(), vw = innerWidth || document.documentElement.clientWidth, k = 1440 / (br.width || 1440);
       const visL = Math.max(0, -br.left * k), visR = Math.min(1440, (vw - br.left) * k);
@@ -51,7 +51,7 @@
       const mob = vw <= 600, s0 = Math.min(visL + 90, visR - T - 150) - (mob ? .3 : .2) * T;
       // a frase inteira e o Elísio saem pela borda direita antes de a seção sair da tela
       const start = s0 + (visR - s0 + 300) * bz(Math.min(1, Math.max(0, mob ? (p - .08) / .84 : (p - .3) / .42)))   // no celular o trajeto se espalha pela passagem inteira da seção: metade da velocidade por pixel rolado;
-      this.tp.setAttribute("startOffset", (start + this.pre()).toFixed(1));
+      const offset=(start + this.pre()).toFixed(1); this.tp.setAttribute("startOffset", offset); if (mob) { this.tp.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href","#elisio-arc"); }
       const end = start + T + 10, dd = end + 62;
       const P = this.pt(dd), deg = P.a * 180 / Math.PI;
       // movendo ou parado?
