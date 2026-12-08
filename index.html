@@ -538,6 +538,22 @@ footer .fend::after{content:"\203A";font-size:22px;margin-left:10px}
 .cofre-n .alca{transform-origin:18px 12px;transform:translate(2px,-4px) rotate(22deg)}
 .cofre-n .cs b{color:var(--ink)}
 </style>
+
+<style>
+/* Esteiras horizontais dos exemplos de recursos */
+#recursos .feat{min-width:0}
+#recursos .elisio-belt{width:100%;min-width:0;height:196px;display:flex;align-items:center;overflow:hidden;align-self:stretch;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
+#recursos .elisio-belt-track{display:flex;width:max-content;flex:none;animation:elisio-belt-scroll 24s linear infinite;will-change:transform}
+#recursos .elisio-belt .mini{display:flex;flex:none;align-items:stretch;gap:12px;width:max-content;height:auto;overflow:visible;margin:0;padding:0 12px 0 0}
+#recursos .elisio-belt .mini li{width:172px;min-height:118px;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:14px 10px;border:0;border-radius:18px;background:var(--soft);margin:0;opacity:1;font-weight:600}
+#recursos .elisio-belt .mini .pill{white-space:nowrap}
+#recursos .elisio-belt .mini .dn2{flex:none}
+#recursos .elisio-belt .mini .fi{width:23px;height:23px}
+#recursos .cofre-n .alca{transform:none}
+#recursos .elisio-belt:hover .elisio-belt-track,#recursos .elisio-belt:focus-within .elisio-belt-track{animation-play-state:paused}
+@keyframes elisio-belt-scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){#recursos .elisio-belt{overflow-x:auto;mask-image:none}#recursos .elisio-belt-track{animation:none}#recursos .elisio-belt .mini[aria-hidden=true]{display:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Ir para o conteúdo</a>
@@ -697,6 +713,13 @@ footer .fend::after{content:"\203A";font-size:22px;margin-left:10px}
   <p class="c muted">Três tarefas que hoje tomam semanas de telefonemas e filas.</p>
   <div class="grid3">
     <article class="card feat">
+      <svg class="draw" viewBox="0 0 64 56" aria-hidden="true"><path d="M26 40a14 14 0 1 1 10-4l14 14"/><path d="M20 26h12M26 20v12"/></svg>
+      <h3>Acha bens e seguros</h3>
+      <p>Guia passo a passo pelas consultas oficiais: Banco Central, CNseg, CENSEC e INSS. O que aparecer vai para a lista do inventário.</p>
+      <div class="elisio-belt" tabindex="0" aria-label="Esteira de exemplos"><div class="elisio-belt-track"><ul class="mini busca" aria-label="Exemplo de consultas oficiais"><li>Banco Central <span class="pill ok">Valores achados</span></li><li>CNseg <span class="pill ok">Seguro achado</span></li><li>CENSEC <span class="pill ok">Sem testamento</span></li><li>INSS <span class="pill ok">Pensão possível</span></li></ul><ul aria-hidden="true" class="mini busca"><li>Banco Central <span class="pill ok">Valores achados</span></li><li>CNseg <span class="pill ok">Seguro achado</span></li><li>CENSEC <span class="pill ok">Sem testamento</span></li><li>INSS <span class="pill ok">Pensão possível</span></li></ul></div></div>
+      <p class="lote-n"><i aria-hidden="true"></i><span><b class="bn">4</b> de 4 consultas feitas</span></p>
+    </article>
+    <article class="card feat">
       <svg class="draw" viewBox="0 0 64 56" aria-hidden="true"><path d="M8 14h48v32H8zM8 14l24 18 24-18"/></svg>
       <h3>Cancela contas em lote</h3>
       <p>O pedido sai pelo canal oficial de cada empresa, com a certidão de óbito anexada, e é reenviado se ninguém responder em 10 dias.</p>
@@ -704,19 +727,11 @@ footer .fend::after{content:"\203A";font-size:22px;margin-left:10px}
       <p class="lote-n" aria-live="off"><i aria-hidden="true"></i><span><b>14</b> empresas avisadas</span></p>
     </article>
     <article class="card feat">
-      <svg class="draw" viewBox="0 0 64 56" aria-hidden="true"><path d="M26 40a14 14 0 1 1 10-4l14 14"/><path d="M20 26h12M26 20v12"/></svg>
-      <h3>Acha bens e seguros</h3>
-      <p>Guia passo a passo pelas consultas oficiais: Banco Central, CNseg, CENSEC e INSS. O que aparecer vai para a lista do inventário.</p>
-      <div class="busca-w"><span class="lupa" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></span>
-      <ul class="mini busca" aria-label="Exemplo de consultas oficiais"><li>Banco Central <span class="pill wait" data-ok="Valores achados">Na fila</span></li><li>CNseg <span class="pill wait" data-ok="Seguro achado">Na fila</span></li><li>CENSEC <span class="pill wait" data-ok="Sem testamento">Na fila</span></li><li>INSS <span class="pill wait" data-ok="Pensão possível">Na fila</span></li></ul></div>
-      <p class="lote-n"><i aria-hidden="true"></i><span><b class="bn">0</b> de 4 consultas feitas</span></p>
-    </article>
-    <article class="card feat">
       <svg class="draw" viewBox="0 0 64 56" aria-hidden="true"><path d="M14 8h28l10 10v32H14zM42 8v10h10M22 30h22M22 38h16"/></svg>
       <h3>Guarda os documentos</h3>
       <p>Certidões e comprovantes num cofre criptografado no Brasil, com aviso de validade e acesso só para quem você convidar.</p>
-      <ul class="mini cofre" aria-label="Exemplo de documentos guardados"><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg><span class="dn2">Certidão de óbito<small>PDF · 1 arquivo</small></span><span class="pill ok">Salvo</span></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg><span class="dn2">Documentos dos herdeiros<small>PDF · 4 arquivos</small></span><span class="pill ok">Salvo</span></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg><span class="dn2">Comprovantes<small>PDF · 2 arquivos</small></span><span class="pill ok">Salvo</span></li></ul>
-      <p class="lote-n cofre-n"><svg class="cad" viewBox="0 0 24 26" aria-hidden="true"><path class="alca" d="M6 12V7a6 6 0 0 1 12 0v5" fill="none" stroke="currentColor" stroke-width="3"/><rect x="3" y="11" width="18" height="14" rx="4" fill="currentColor"/><circle cx="12" cy="17" r="2" fill="#fff"/></svg><span class="cs">Guardando…</span></p>
+      <div class="elisio-belt" tabindex="0" aria-label="Esteira de exemplos"><div class="elisio-belt-track"><ul class="mini cofre" aria-label="Exemplo de documentos guardados"><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg><span class="dn2">Certidão de óbito<small>PDF · 1 arquivo</small></span><span class="pill ok">Salvo</span></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg><span class="dn2">Documentos dos herdeiros<small>PDF · 4 arquivos</small></span><span class="pill ok">Salvo</span></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg><span class="dn2">Comprovantes<small>PDF · 2 arquivos</small></span><span class="pill ok">Salvo</span></li></ul><ul aria-hidden="true" class="mini cofre"><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg><span class="dn2">Certidão de óbito<small>PDF · 1 arquivo</small></span><span class="pill ok">Salvo</span></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg><span class="dn2">Documentos dos herdeiros<small>PDF · 4 arquivos</small></span><span class="pill ok">Salvo</span></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg><span class="dn2">Comprovantes<small>PDF · 2 arquivos</small></span><span class="pill ok">Salvo</span></li></ul></div></div>
+      <p class="lote-n cofre-n"><svg class="cad" viewBox="0 0 24 26" aria-hidden="true"><path class="alca" d="M6 12V7a6 6 0 0 1 12 0v5" fill="none" stroke="currentColor" stroke-width="3"/><rect x="3" y="11" width="18" height="14" rx="4" fill="currentColor"/><circle cx="12" cy="17" r="2" fill="#fff"/></svg><span class="cs"><b>Cofre protegido</b></span></p>
     </article>
   </div>
   <div class="swipebar" aria-hidden="true"><i></i></div>
@@ -883,7 +898,7 @@ if(ul&&ul.animate){
 const contas=[["Spotify",0],["Nubank",1],["TIM",0],["Unimed",1],["Amazon Prime",0],["Academia",0],["Enel",0],["Sky",0],["Netflix",0],["Vivo",0],["Claro",0],["Bradesco Saúde",1]];
 const st=[["Enviado","wait"],["Aguardando","wait"]];let n=0,vis=false,tm=0,ez="linear(0,0.016,0.171,0.370,0.548,0.687,0.788,0.859,0.908,0.940,0.961,0.975,0.984,0.990,0.994,0.996,0.997,0.998,0.999,0.999,1.000,1.000,1.000,1)";
 try{document.body.animate([{opacity:1},{opacity:1}],{duration:1,easing:ez})}catch(e){ez="cubic-bezier(.16,1,.3,1)"}
-const D=1100,cnt=document.querySelector(".lote-n b");let total=14;
+const D=1100,cnt=ul.closest("article").querySelector(".lote-n b");let total=14;
 const pill=(li,i,late)=>{const p=li.querySelector(".pill"),[t,c]=i<2?st[i]:late?["Ação sua","late"]:["Cancelado","ok"];if(p.textContent===t)return;p.animate([{opacity:1},{opacity:0}],{duration:220,easing:"ease-in"}).onfinish=()=>{p.textContent=t;p.className="pill "+c;p.animate([{opacity:0,transform:"scale(.92)"},{opacity:1,transform:"none"}],{duration:420,easing:ez})}};
 const tick=()=>{if(!vis||document.hidden)return;const old=[...ul.children],top=old.map(x=>x.getBoundingClientRect().top);
 const [nome,late]=contas[n++%contas.length];const li=document.createElement("li");li.dataset.late=late;li.innerHTML=nome+' <span class="pill wait">Enviado</span>';ul.prepend(li);
@@ -919,17 +934,6 @@ const fit=()=>{box.style.setProperty("--stepH","0px");const cur=all.filter(s=>s.
 st.forEach(s=>{all.forEach(x=>x.classList.toggle("on",x===s));s.style.animation="none";m=Math.max(m,s.offsetHeight);s.style.animation=""});
 all.forEach(x=>x.classList.toggle("on",cur.includes(x)));box.style.setProperty("--stepH",m+"px")};
 let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(fit,150)});(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);fit()})();</script>
-<script>/* animações dos cards de busca e do cofre (Web Animations API: rodam mesmo com "reduzir movimento"); começam quando o card aparece e repetem a cada 7 s */
-(()=>{const spring="cubic-bezier(.22,1.3,.36,1)";
-const busca=()=>{const w=document.querySelector(".busca-w");if(!w)return null;const L=w.querySelector(".lupa"),li=[...w.querySelectorAll("li")],n=w.closest("article").querySelector(".bn");
-return{el:w,run(){li.forEach(x=>{const p=x.querySelector(".pill");p.textContent="Na fila";p.className="pill wait"});n.textContent="0";
-L.animate([{opacity:0,transform:"translateY(0)"},{opacity:1,offset:.08}].concat(li.map((x,i)=>({opacity:1,transform:`translateY(${x.offsetTop+x.offsetHeight/2-19}px)`,offset:.1+i*.18})),[{opacity:1,transform:`translateY(${li[3].offsetTop+li[3].offsetHeight/2-19}px)`,offset:.8},{opacity:0,offset:.9},{opacity:0}]),{duration:6200,easing:"ease-in-out",fill:"forwards"});
-li.forEach((x,i)=>setTimeout(()=>{const p=x.querySelector(".pill");p.textContent=p.dataset.ok;p.className="pill ok";p.animate([{transform:"scale(.6)",opacity:0},{transform:"scale(1.1)",opacity:1,offset:.6},{transform:"scale(1)"}],{duration:500,easing:spring});n.textContent=i+1;n.animate([{transform:"scale(.6)"},{transform:"scale(1.15)",offset:.6},{transform:"scale(1)"}],{duration:450})},900+i*1120))}}};
-const cofre=()=>{const u=document.querySelector(".mini.cofre");if(!u)return null;const li=[...u.querySelectorAll("li")],a=u.closest("article"),al=a.querySelector(".alca"),cs=a.querySelector(".cs");
-return{el:u,run(){cs.textContent="Guardando…";al.animate([{transform:"translate(2px,-4px) rotate(22deg)"}],{duration:1,fill:"forwards"});
-li.forEach((x,i)=>x.animate([{opacity:0,transform:"translateY(-14px) scale(.98)",easing:spring},{opacity:1,transform:"none",offset:.12},{opacity:1,transform:"none",offset:.86,easing:"ease-in"},{opacity:0}],{duration:6600-i*700,delay:i*700,fill:"both"}));
-setTimeout(()=>{al.animate([{transform:"translate(2px,-4px) rotate(22deg)"},{transform:"none"}],{duration:500,easing:spring,fill:"forwards"});cs.innerHTML="<b>Cofre protegido</b>";cs.animate([{opacity:0,transform:"translateY(5px)"},{opacity:1,transform:"none"}],{duration:400})},2900)}}};
-[busca(),cofre()].forEach(c=>{if(!c||!c.el.animate)return;let on=false,t=0;const go=()=>{if(!on)return;c.run();t=setTimeout(go,7000)};
-new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;go()}else if(!v&&on){on=false;clearTimeout(t)}},{threshold:.35}).observe(c.el)})})();</script>
+
 </body>
 </html>
