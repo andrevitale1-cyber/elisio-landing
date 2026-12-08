@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1">
+<title>Elísio: diagnóstico</title>
+<meta name="claude:search" content="Landing page em português do Elísio, um app que organiza o que a família precisa fazer depois de um falecimento. A pessoa faz um diagnóstico gratuito em quatro etapas, com botões grandes, e recebe os prazos em datas e uma estimativa do imposto sobre herança. Visual de app móvel em preto e branco, com cartões brancos arredondados sobre fundo branco e botões pretos em pílula.">
+<meta name="description" content="App que organiza prazos, cancelamentos e documentos depois de um falecimento na família. Diagnóstico grátis; plano completo por R$ 97, pagamento único.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta property="og:title" content="Elísio: o que fazer depois de um falecimento, com as datas certas">
+<meta property="og:description" content="Diagnóstico grátis com prazos e estimativa do ITCMD. Plano completo por R$ 97.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* KIND software (consumer app). COLOURS black and white only, at the client's request: light grey ground, white cards, black type and buttons.
+   UI/UX reference requested by the client: a calm journaling app (light ground, white cards with large radii, full-width pill buttons,
+   one question per step with big tappable tiles, centred headings with a bold phrase, fine single-line drawings). Built as our own screens.
+   PICTURE the diagnosis as a phone-sized check-in flow; the case panel and cancellation list as app cards. */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0e0e0e);--card:light-dark(#ffffff,#1a1a1a);--soft:light-dark(#f2f2f2,#262626);--ink:light-dark(#111111,#f2f2f2);--muted:light-dark(#666666,#a3a3a3);--accent:light-dark(#111111,#f2f2f2);--accentInk:light-dark(#ffffff,#111111);--line:light-dark(#e3e3e3,#333333);--warn:light-dark(#111111,#f2f2f2);--ok:light-dark(#111111,#f2f2f2);--r:28px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Host Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+h1,h2,h3{font-weight:400;letter-spacing:-.03em;line-height:1.12;text-wrap:balance;margin:0}
+h1 b,h2 b{font-weight:700}
+h1{font-size:clamp(36px,4.8vw,62px)}
+h2{font-size:clamp(30px,3.4vw,46px);margin-bottom:14px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.c{text-align:center}
+.skip{position:absolute;left:16px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:99px}
+.skip:focus{top:12px}
+.wrap{width:min(1200px,100% - 2*max(5vw,24px));margin:0 auto}
+section{padding:clamp(72px,9vw,128px) 0}
+header.nav.hid:not(.open){transform:translateY(-100%)}
+header.nav{transition:transform .35s cubic-bezier(.2,.7,.2,1);position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:16px}
+.logo{display:inline-flex;align-items:baseline;font-weight:700;font-size:38px;letter-spacing:-.04em;color:var(--ink);text-decoration:none;min-height:44px;align-items:center}
+.logo i{font-style:normal}
+.links{display:flex;gap:28px;font-size:16px}
+.links a{color:var(--ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 80%/0 1.5px no-repeat;transition:background-size .25s;padding:12px 0}
+.links a:hover{background-size:100% 1.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;border:0;background:var(--accent);color:var(--accentInk);font:600 17px "Host Grotesk",sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,background-color .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--accent) 82%,var(--card))}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn.sm{min-height:46px;padding:0 20px;font-size:15px}
+.btn.two{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.btn.two:hover{box-shadow:0 0 0 1.5px var(--ink)}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.35;cursor:not-allowed;transform:none}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 0 0 1px var(--line),0 20px 50px -30px rgba(0,0,0,.18)}
+/* hero */
+.hero .lead{font-size:20px;color:var(--muted);max-width:32ch;margin:20px 0 30px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.fact{margin-top:20px;font-size:15px;color:var(--muted)}
+.fact b{color:var(--ink);font-weight:600}
+[data-enter]>*{animation:enter .7s cubic-bezier(.2,.7,.2,1) both}
+[data-enter]>*:nth-child(2){animation-delay:.12s}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}}
+.stage{background:var(--soft);border-radius:36px;padding:clamp(24px,4vw,48px);display:grid;place-items:center}
+.phone{width:min(360px,100%);padding:28px 24px 24px;text-align:center}
+.phone svg.draw{width:150px;height:120px;margin:8px auto 4px;display:block}
+.draw path{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.phone h3{font-size:26px;margin:6px 0 4px}
+.phone .sub{font-size:15px;color:var(--muted);margin-bottom:18px}
+.tags{display:flex;justify-content:center;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--soft)}
+.mini{list-style:none;margin:0 0 20px;padding:0;text-align:left}
+.mini li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 4px;border-top:1px solid var(--line);font-size:15px}
+.mini li:first-child{border-top:0}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap;flex:none;line-height:1.5}
+.pill.ok{background:var(--ink);color:var(--card)}
+.pill.wait{background:var(--soft);color:var(--ink)}
+.pill.late{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+/* diagnosis flow */
+.flow{max-width:560px;margin:32px auto 0;padding:28px clamp(20px,4vw,40px) 32px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.back{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font:600 20px sans-serif;cursor:pointer;flex:none}
+.back[hidden]{visibility:hidden;display:block}
+.prog{flex:1;height:6px;border-radius:9px;background:var(--soft);overflow:hidden}
+.prog b{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .35s}
+.count{font-size:14px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.step{display:none;text-align:center}
+.step.on{display:block;animation:enter .35s ease both}
+.step h3{font-size:clamp(24px,3vw,30px);margin-bottom:8px}
+.step .sub{color:var(--muted);font-size:15px;margin-bottom:22px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.tiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{min-height:76px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 16px "Host Grotesk",sans-serif;cursor:pointer;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .15s,background-color .15s,border-color .15s}
+.tile small{font-weight:400;font-size:13px;color:var(--muted)}
+.tile:hover{transform:translateY(-2px);border-color:var(--ink)}
+.tile[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tile[aria-pressed=true] small{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.field{text-align:left;margin-bottom:22px;min-width:0}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+input[type=date],input[type=text]{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none;min-height:56px;font:18px "Host Grotesk",sans-serif;padding:8px 18px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink)}
+.money{position:relative}.money span{position:absolute;left:18px;top:16px;color:var(--muted);font-size:18px}.money input{padding-left:52px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:-8px 0 22px}
+.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 14px "Host Grotesk",sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.res{text-align:left}
+.res svg.draw{width:120px;height:96px;display:block;margin:0 auto 6px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.fg{background:var(--soft);border-radius:20px;padding:14px 16px}
+.fg .k{font-size:13px;color:var(--muted)}
+.fg .v{font-size:clamp(24px,3vw,30px);font-weight:700;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fg.w{background:var(--ink);color:var(--card)}
+.fg.w .k,.fg.w .s{color:color-mix(in srgb,var(--card) 70%,transparent)}
+.fg .s{font-size:13px;color:var(--muted)}
+ol.tl{list-style:none;margin:0 0 16px;padding:0}
+.tl li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.tl time{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl li.soon time,.tl li.late time{text-decoration:underline;text-underline-offset:3px}
+.tl small{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--muted);margin:0 0 18px;text-align:center}
+.again{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font:500 15px "Host Grotesk",sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+/* features */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.feat{padding:28px;display:flex;flex-direction:column;gap:10px;transition:transform .2s}
+.feat:hover{transform:translateY(-2px)}
+.feat svg.draw{width:64px;height:56px}
+.feat h3{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.feat p{color:var(--muted);font-size:16px;margin:0}
+.feat .mini{margin:8px 0 0}
+/* price */
+.pricewrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:40px;align-items:stretch}
+.plan{padding:36px;display:flex;flex-direction:column}
+.amt{font-size:clamp(64px,8vw,96px);font-weight:700;letter-spacing:-.05em;line-height:1;margin:8px 0 4px}
+.plan ul{list-style:none;padding:0;margin:20px 0 28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.plan li{padding:10px 0 10px 26px;border-top:1px solid var(--line);position:relative;font-size:15px}
+.plan li:before{content:"";position:absolute;left:3px;top:16px;width:11px;height:6px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.plan.law{background:var(--soft);box-shadow:none}
+.plan.law ul{grid-template-columns:minmax(0,1fr)}
+.plan .btn{margin-top:auto}
+/* faq */
+.faq{max-width:760px;margin:36px auto 0;padding:8px 28px}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:first-child{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--muted);font-size:22px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:10px 0 0;color:var(--muted)}
+/* close */
+.close .card{padding:clamp(40px,6vw,72px) 24px;text-align:center}
+.close svg.draw{width:130px;height:100px;margin:0 auto 10px;display:block}
+.close h2{max-width:18ch;margin:0 auto 26px}
+footer{padding:28px 0 40px;font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--ink);text-decoration:none;margin-right:20px;display:inline-block;padding:12px 0}
+footer a:hover{text-decoration:underline}
+
+/* proposal sections */
+.why .grid3{margin-top:56px}
+.orb{border-radius:999px/46%;aspect-ratio:1.12;padding:40px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;transition:transform .2s}
+.orb:hover{transform:translateY(-2px)}
+.orb svg{width:60px;height:60px}
+.orb h3{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.orb p{color:var(--muted);font-size:15px;margin:0;max-width:26ch}
+.more{color:var(--ink);font-weight:500;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.more::after{content:"\203A";font-size:20px;transition:transform .2s}
+.more:hover::after{transform:translateX(3px)}
+.kicker{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-bottom:14px}
+.priv .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.priv h2{font-size:clamp(36px,4.6vw,60px);font-weight:700;margin-bottom:24px}
+.priv p{font-size:19px;color:var(--muted);max-width:34ch}
+.vault{position:relative;min-height:520px}
+.vault .lock{position:absolute;right:0;top:50%;transform:translateY(-50%);width:min(300px,62%)}
+.vault .card{position:absolute;left:0;top:20px;width:min(340px,74%);padding:18px;z-index:1}
+.vhead{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:12px}
+.doc{background:var(--soft);border-radius:18px;padding:14px 16px;margin-top:10px}
+.doc.dark{background:var(--ink);color:var(--card)}
+.doc b{display:block;font-size:17px}
+.doc small{font-size:13px;opacity:.7}
+.doc .tags{justify-content:flex-start;margin:10px 0 0}
+.doc.dark .tag{background:rgba(255,255,255,.12);color:var(--card)}
+.try .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.6fr) minmax(0,1.1fr);gap:24px;align-items:center}
+.teaser{padding:36px 28px;text-align:center}
+.teaser h3{font-size:24px;margin-bottom:6px}
+.teaser .field{margin:18px 0 16px}
+.teaser output{display:block;min-height:56px;font-size:15px;color:var(--muted);margin-top:14px}
+.teaser output b{display:block;font-size:30px;color:var(--ink);letter-spacing:-.03em}
+.hand{display:flex;flex-direction:column;align-items:center;gap:8px;font:600 20px/1.2 "Caveat","Host Grotesk",cursive;text-align:center}
+.hand svg{width:110px;height:80px}
+.hand path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.try h2{font-size:clamp(34px,4.2vw,56px);font-weight:700;margin-bottom:20px}
+.try p{font-size:19px;color:var(--muted)}
+.blk{background:#0b0b0b;color:#fff;border-radius:48px;padding:clamp(36px,6vw,88px)}
+.blk .row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:start;margin-bottom:48px}
+.blk h2{font-size:clamp(38px,5vw,68px);margin:0}
+.blk p{color:#d9d9d9;font-weight:500;font-size:18px}
+.blk .btn{background:#fff;color:#111}
+.blk .btn:hover{background:#e6e6e6}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tile2{border-radius:40px;min-height:540px;padding:40px 36px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden}
+.tile2{background-color:#1b1f26;background-size:cover;background-position:center}
+.tile2{text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.verse{padding:clamp(24px,4vw,64px) 0;overflow:hidden}
+.verse svg{display:block;width:100%;height:auto;overflow:visible}
+.verse text{font-family:"Host Grotesk",system-ui,sans-serif;font-weight:500;letter-spacing:-.02em;fill:var(--ink)}
+.verse .ref{fill:var(--muted)}
+.verse cite{display:block;margin-top:-4px;font-style:normal;color:var(--muted);font-size:15px}
+.tile2 .when{font-weight:600;font-size:17px}
+.tile2 .idea{font-size:15px;opacity:.85;margin-bottom:10px}
+.tile2 .go{align-self:flex-end;width:28px;height:28px;margin-top:24px}
+.tile2 .src{display:block;margin-top:18px;font-size:16px;opacity:.9}
+.tile2 strong{display:block;font-size:clamp(26px,2.8vw,38px);line-height:1.1;letter-spacing:-.03em}
+.qr .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center}
+.qr h2{font-size:clamp(28px,3vw,40px);font-weight:600}
+.qrbox{width:240px;height:240px;padding:16px;display:grid;place-items:center}
+.qrbox svg,.qrbox img{width:100%;height:100%}
+.fab{position:fixed;left:50%;bottom:20px;z-index:30;transform:translate(-50%,140%);transition:transform .35s cubic-bezier(.2,.7,.2,1);background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 12px 30px -10px rgba(0,0,0,.25);font-weight:600}
+.fab.show{transform:translate(-50%,0)}
+.fab.show.covering{transform:translate(-50%,140%)}
+@media(max-width:600px){body{padding-bottom:96px}}
+.fab:hover{background:var(--soft);transform:translate(-50%,-1px)}
+.fab::after{content:"\203A";font-size:22px;margin-left:10px}
+@media(max-width:960px){.priv .wrap,.try .wrap,.qr .wrap,.blk .row,.duo{grid-template-columns:minmax(0,1fr)}.hand{flex-direction:row}.hand svg{transform:rotate(-70deg);width:70px}.orb{aspect-ratio:auto;border-radius:40px;padding:40px 28px}.vault{min-height:460px}}
+@media(max-width:600px){.qr{display:none}.vault{min-height:0;display:flex;flex-direction:column;align-items:center;gap:20px}.vault .card,.vault .lock{position:static;transform:none}.vault .card{width:100%}.vault .lock{width:120px;order:-1}.tile2 strong{font-size:30px}.tile2{min-height:520px;padding:32px 28px;border-radius:40px}.qrbox{width:200px;height:200px}.blk{border-radius:32px}.fab{width:calc(100% - 32px)}}
+@media(max-width:960px){.pricewrap{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.links{display:none}}
+@media(max-width:600px){.acts .btn{width:100%}.plan ul,.figs{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.plan{padding:26px}.faq{padding:4px 20px}header .btn{padding:0 16px}}
+.hero{padding-top:8px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;column-gap:44px;position:relative}
+.hero .wrap::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--line)}
+.hcell{border-top:1px solid var(--line)}
+.hl{display:flex;flex-direction:column;padding:28px 0 40px;min-height:min(640px,72svh)}
+.hlead{font-size:19px;line-height:1.5;color:var(--muted);max-width:40ch;margin:0 0 32px}
+.hl h1{margin:auto 0 20px;font-size:clamp(40px,5.2vw,76px);line-height:1.02;letter-spacing:-.04em;max-width:13ch}
+.news{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:var(--ink);text-decoration:none}
+.news .new{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;padding:5px 9px;border-radius:99px}
+.hero .acts{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.btn.mono,.see{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;letter-spacing:.04em;font-size:14px}
+.btn.mono{gap:10px}
+.see{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:500}
+.see svg{width:18px;height:18px;fill:var(--ink)}
+.hr{display:grid;place-items:center;padding:24px 0}
+.etch{width:100%;height:auto;mix-blend-mode:multiply}
+.hb{padding:28px 0 32px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.hb p{font-size:19px;line-height:1.45;margin:0}
+.down{display:inline-grid;place-items:center;width:44px;height:26px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.down svg{width:14px;height:14px}
+.hs{padding:28px 0 32px}
+.stats{display:flex;justify-content:space-between;gap:24px;margin:0}
+.stats dt{display:flex;flex-direction:column;gap:3px;line-height:1.3;max-width:20ch}.stats dt b{font-size:15px;font-weight:600;color:var(--ink)}.stats dt span{font-size:13px;color:var(--muted)}
+.stats>div{display:flex;flex-direction:column;gap:10px}
+.stats dd{order:-1;margin:0;font-size:clamp(30px,3vw,42px);font-weight:600;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.disc{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px;margin:22px 0 0}
+.disc svg{width:16px;height:16px;flex:none}
+@media(max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap::before{display:none}.hl{min-height:0;padding-bottom:28px}.hl h1{margin:56px 0 28px}.hr{order:-1;border-top:0;padding:8px 0}.etch{width:100%;margin:0;max-width:460px}.down{display:none}.hb{padding-top:4px}.stats{flex-wrap:wrap}.hb{order:5}}
+@media(max-width:600px){.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stats dt b{font-size:13px}.stats dt span{font-size:12px}.stats dd{font-size:24px}.hero .acts{gap:18px}}
+
+/* Celular: hero em painel escuro de ponta a ponta, com cantos arredondados embaixo (padrão do hero mobile da Titan) e frase com onda mais larga que a tela (padrão mobile da Stoic) */
+@media(max-width:600px){
+  header.nav{position:absolute;left:0;right:0;background:transparent;backdrop-filter:none}
+  header.nav .wrap{min-height:96px}
+  header.nav .btn{display:none}
+  header.nav .logo{font-size:52px;letter-spacing:-.05em}
+  .hero{padding-top:0}
+  .hero .hcell.hr,.hero .hcell.hl{background:var(--soft);margin:0 calc(-1*max(5vw,24px));padding-left:max(5vw,24px);padding-right:max(5vw,24px);border:0}
+  .hero .hcell.hr{padding-top:112px;padding-bottom:0}
+  .hero .etch{mix-blend-mode:multiply;max-width:none;width:100%}
+  .hero .hcell.hl{border-radius:0 0 28px 28px;padding-bottom:28px;min-height:0}
+  .hero .news{display:none}
+  .hl h1{margin:16px 0 16px;font-size:clamp(34px,9.4vw,40px)}
+  .hide-m{display:none}
+  .hero .hlead{color:var(--muted);font-size:17px;margin-bottom:24px}
+  .hero .acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hero .acts .btn.mono,.hero .acts .see{width:100%;min-height:52px;justify-content:center;border-radius:999px;font-size:13px;padding:0 12px;white-space:nowrap}
+  .hero .acts .btn.mono{background:#111;color:#fff}
+  .hero .acts .see{background:#fff;color:#111;gap:8px}
+  .hero .hs{border-top:0;padding-top:32px}
+  .hero .hb{border-top:1px solid var(--line)}
+  .verse{padding:40px 0 24px}
+  .verse .vm{display:none!important}
+  .verse .vd{display:block!important;width:200vw;margin-left:-50vw}
+  .verse .vd text{font-size:38px}
+}
+
+/* Celular, seguindo a Stoic e a Titan */
+.burger{display:none}
+.swipebar{display:none}
+@media(max-width:600px){
+  .burger{display:inline-grid;place-items:center;gap:7px;width:48px;height:48px;background:none;border:0;padding:10px;cursor:pointer}
+  .burger span{display:block;width:30px;height:2.5px;background:var(--ink);border-radius:2px;transition:transform .25s}
+  .burger span+span{width:22px;justify-self:end}
+  .burger[aria-expanded=true] span{transform:translateY(5px) rotate(45deg);width:28px}
+  .burger[aria-expanded=true] span+span{transform:translateY(-5px) rotate(-45deg)}
+  header.nav .links{display:flex;flex-direction:column;position:fixed;inset:0 0 auto 0;padding:110px max(5vw,24px) 32px;background:var(--bg);gap:4px;transform:translateY(-105%);transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:0 20px 40px -20px rgba(0,0,0,.2);z-index:-1}
+  header.nav .links a{font-size:28px;font-weight:600;letter-spacing:-.02em;padding:10px 0;border-bottom:1px solid var(--line)}
+  header.nav.open .links{transform:none}
+  header.nav.open{position:fixed}
+  /* hero ocupa a tela inteira como na Titan */
+  .hero .hcell.hr{padding-top:96px}
+  .hero .hcell.hr .etch{width:128%;margin:0 -14%}
+  .hero .hcell.hr{min-height:50svh;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+  .hero .hcell.hl{min-height:50svh;display:flex;flex-direction:column;justify-content:flex-end}
+  .hero .hcell.hl h1{margin-top:8px}
+  /* cards em faixa deslizante com barra de progresso, como na Stoic */
+  .why .grid3,#recursos .grid3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:20px calc(-1*max(5vw,24px)) 0;padding:12px max(5vw,24px) 28px;scroll-padding:0 max(5vw,24px);scrollbar-width:none}
+  .why .grid3::-webkit-scrollbar,#recursos .grid3::-webkit-scrollbar{display:none}
+  .why .grid3>*,#recursos .grid3>*{flex:0 0 64%;scroll-snap-align:start}
+  .why .orb{aspect-ratio:.82;border-radius:999px/40%;padding:32px 22px}
+  .why .orb h3{font-size:19px}.why .orb p{font-size:14px}
+  .swipebar{display:block;height:3px;background:var(--line);border-radius:3px;margin-top:0;overflow:hidden}
+  .swipebar i{display:block;height:100%;width:40%;background:var(--ink);border-radius:3px;transform:translateX(0)}
+  /* títulos mais compactos e alinhados à esquerda */
+  section{padding:64px 0}
+  h2{font-size:28px}
+  .priv h2{font-size:30px}
+  /* privado e seguro: texto na largura toda, cadeado inteiro e centralizado, cofre logo abaixo encostando nele */
+  .priv .wrap{gap:36px}
+  .priv .wrap>div:first-child p{max-width:none}
+  .vault{display:flex;flex-direction:column;align-items:center;min-height:0;position:relative}
+  .vault .lock{position:static!important;width:132px!important;margin-bottom:-34px;z-index:0}
+  .vault .card{position:relative!important;z-index:1;width:100%}
+  .teaser output:empty{min-height:0;margin:0}
+  /* frase: letra pequena e bastante ar, como na Stoic */
+  .verse{padding:96px 0}
+  .verse .vd text{font-size:37px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer .cred{flex-basis:100%;margin:12px 0 0;font-size:13px;opacity:.6}footer .cred a{margin:0;padding:0}
+.mini.lote{height:196px;overflow:hidden}
+.mini.lote li{transform-origin:50% 0;background:var(--card)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+.mini.lote .pill.pop{animation:pop .55s cubic-bezier(.2,.8,.3,1.2)}
+.lote-n{display:flex;align-items:center;gap:8px;margin:4px 0 0;font-size:14px;color:var(--muted);align-self:stretch;justify-content:center}
+.lote-n i{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:blink 1.6s infinite}
+.lote-n b{color:var(--ink);font-variant-numeric:tabular-nums;display:inline-block}
+.lote-n b.pop{animation:pop .5s}.lote-n span{white-space:nowrap}
+@keyframes blink{50%{opacity:.25}}
+#recursos .feat{align-items:center;text-align:center}#recursos .feat .mini{align-self:stretch}
+.mini.lote .pill{transition:background-color .6s,color .6s,box-shadow .6s}
+elisio-cena.etch{overflow:hidden}
+/* fundos intercalados como na Stoic: branco e cinza claro, com o bloco preto da semana sobre o cinza */
+section.g{background:#f1f2f3}
+.qr{padding-bottom:24px}
+.qr .wrap{max-width:1000px;grid-template-columns:minmax(0,1fr) auto;gap:72px}
+.qr h2{font-size:clamp(28px,2.6vw,36px);font-weight:500;max-width:20ch;margin-bottom:14px}
+.qr p{font-size:15px;max-width:46ch}
+.qrbox{width:300px;height:300px;padding:22px;border-radius:28px;background:#fff;box-shadow:0 24px 50px -24px rgba(0,0,0,.25)}
+.close{text-align:center;padding-top:72px}
+.close h2{max-width:none;margin:0 auto 14px}
+.close p{max-width:52ch;margin:0 auto 30px}
+.close .acts2{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+#duvidas+*{border-top:0}
+footer{border-top:1px solid var(--line)}
+/* bloco "o passo desta semana" com as medidas da Stoic: bloco de 1136 px, cantos de 88 px, cards de 480 x 512 px com cantos de 32 px; no celular, bloco a 16 px da borda e cantos de 32 px */
+.week{padding:120px 0}
+.week .blk{max-width:1136px;margin:0 auto;border-radius:88px;padding:120px 72px 72px}
+.week .blk .row{max-width:992px;margin:0 auto 64px}
+.week .duo{max-width:992px;margin:0 auto;grid-template-columns:repeat(2,minmax(0,480px));justify-content:center;gap:32px}
+.week .tile2{border-radius:32px;min-height:512px;padding:48px}
+.week .tile2 .when{font-size:20px;font-weight:500}
+.week .tile2 .idea{font-size:16px}
+.week .tile2 strong{font-size:36px;font-weight:700;line-height:1.1}
+@media(max-width:960px){.week .duo{grid-template-columns:minmax(0,1fr)}.week .blk{border-radius:56px;padding:80px 40px 40px}}
+@media(max-width:600px){.week{padding:0 0 64px}.week .wrap{width:calc(100% - 32px)}.week .blk{border-radius:32px;padding:64px 32px 32px}.week .duo{gap:16px}.week .tile2{border-radius:32px;min-height:486px;padding:32px}.week .tile2 strong{font-size:32px}}
+/* escala da Stoic (medida a 1440 px): conteúdo de 1136 px, títulos de seção 40/48 px, rótulo 20 px negrito, texto 20/30 px, mais respiro entre seções */
+.wrap{width:min(1136px,100% - 2*max(5vw,24px))}
+section{padding:clamp(80px,10vw,144px) 0}
+h2{font-size:40px;line-height:1.2}
+.hl h1{font-size:clamp(40px,4.2vw,56px);line-height:1.08}
+.kicker{font-size:20px;font-weight:700}
+.priv h2,.try h2{font-size:40px;line-height:1.2;font-weight:700;margin-bottom:20px}
+.blk h2{font-size:clamp(36px,4vw,52px)}
+.priv p,.try p,.hlead{font-size:20px;line-height:1.5}
+.priv .wrap{grid-template-columns:minmax(0,426px) minmax(0,1fr);gap:96px}
+.vault{min-height:560px}
+.vault .lock{width:min(240px,50%)}
+.vault .card{width:min(320px,70%)}
+/* diagnóstico rápido maior */
+.try{padding:clamp(96px,12vw,176px) 0}
+.try .wrap{grid-template-columns:minmax(0,480px) minmax(0,.5fr) minmax(0,426px);gap:40px}
+.teaser{padding:56px 48px;min-height:520px;display:flex;flex-direction:column;justify-content:center;border-radius:32px}
+.teaser h3{font-size:32px;line-height:1.15;margin-bottom:12px}
+.teaser .field{margin:28px 0 20px}
+.teaser input[type=date]{min-height:64px;font-size:20px}
+.teaser .btn{min-height:64px;font-size:18px}
+@media(max-width:960px){.priv .wrap,.try .wrap{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media(max-width:600px){
+  .wrap{width:calc(100% - 32px)}
+  section{padding:64px 0}
+  h2,.priv h2,.try h2{font-size:28px;line-height:1.15}
+  .hl h1{font-size:34px}
+  .kicker{font-size:18px}
+  .priv p,.try p,.hlead,.hero .hlead{font-size:16px;line-height:1.5}
+  .try{padding:72px 0}
+  .teaser{padding:40px 24px;min-height:440px;border-radius:28px}
+  .teaser h3{font-size:26px}
+}
+/* "Como o Elísio ajuda": formato dos cards da Stoic (341 x 300 px, cantos de 100vw, branco sem sombra, 56 px entre eles; no celular 170 x 237 px, 16 px entre eles, deslizando de lado) */
+.why .grid3{display:grid;grid-template-columns:repeat(3,341px);justify-content:center;gap:56px}
+.why .orb{width:341px;height:300px;aspect-ratio:auto;border-radius:100vw;padding:44px 40px;gap:10px;box-shadow:none;background:#fff}
+.why .orb svg{width:40px;height:40px;flex:none}
+.why .orb h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.why .orb p{font-size:15px;line-height:1.4;max-width:24ch}
+.why .orb .more{min-height:32px}
+@media(max-width:1180px){.why .grid3{grid-template-columns:repeat(3,minmax(0,341px));gap:24px}.why .orb{width:auto}}
+@media(max-width:960px){.why .grid3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;justify-content:flex-start;gap:16px;margin:20px calc(-1*max(5vw,24px)) 0;padding:12px max(5vw,24px) 28px;scrollbar-width:none}.why .grid3>*{flex:0 0 auto;scroll-snap-align:start}}
+@media(max-width:600px){.why .grid3{margin:20px -16px 0;padding:12px 16px 28px;scroll-padding:0 16px}.why .orb{width:170px;height:237px;padding:32px 16px;border-radius:100vw;gap:8px}.why .orb p{display:none}.why .orb h3{font-size:16px}.why .orb svg{width:32px;height:32px}.why .orb .more{font-size:14px}}
+
+/* hover nos cards (só onde existe mouse): sobe com mola, ganha sombra, luz que segue o cursor (Magic Card da Magic UI), ícone reage e a seta desliza (Motion); com "reduzir movimento" fica só a luz e a sombra */
+.orb,.feat,.plan,.tile2,.teaser{position:relative;transition:transform .55s cubic-bezier(.22,1.4,.36,1),box-shadow .4s ease}
+.orb::after,.feat::after,.plan::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(0,0,0,.06),transparent 70%)}
+.orb>*,.feat>*,.plan>*{position:relative;z-index:1}
+.orb svg,.feat svg.draw{transition:transform .55s cubic-bezier(.22,1.4,.36,1)}
+.tile2{transition:transform .55s cubic-bezier(.22,1.4,.36,1),box-shadow .4s ease,background-size .8s ease}
+.tile2 .go{transition:transform .45s cubic-bezier(.22,1.4,.36,1)}
+@media (hover:hover) and (pointer:fine){
+  .orb:hover,.feat:hover,.plan:hover{transform:translateY(-6px);box-shadow:0 0 0 1px var(--line),0 28px 50px -28px rgba(0,0,0,.28)}
+  .orb:hover::after,.feat:hover::after,.plan:hover::after{opacity:1}
+  .orb:hover svg{transform:scale(1.12) rotate(-6deg)}
+  .feat:hover svg.draw{transform:translateY(-3px) scale(1.06)}
+  .feat:hover svg.draw path{animation:tracar 1s cubic-bezier(.65,0,.35,1)}
+  .orb:hover .more::after{transform:translateX(5px)}
+  .tile2:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+  .tile2:hover .go{transform:translateX(6px)}
+  .teaser:hover{box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.25)}
+}
+@keyframes tracar{from{stroke-dasharray:240;stroke-dashoffset:240}to{stroke-dasharray:240;stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.orb:hover,.feat:hover,.plan:hover,.tile2:hover{transform:none!important}.orb:hover svg,.feat:hover svg.draw{transform:none!important}.feat:hover svg.draw path{animation:none}}
+/* seção do plano maior: mais altura, card do plano família em destaque */
+#preco{padding:clamp(96px,12vw,176px) 0}
+#preco h2{font-size:48px}
+#preco>.wrap>p{font-size:20px;max-width:56ch;margin:0 auto}
+#preco .pricewrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;margin-top:56px}
+#preco .plan{padding:56px;border-radius:40px;min-height:600px}
+#preco .plan .k{font-size:18px;font-weight:600}
+#preco .amt{font-size:clamp(80px,9vw,128px);margin:16px 0 8px}
+#preco .plan>p{font-size:18px}
+#preco .plan ul{margin:32px 0 40px;gap:0 28px}
+#preco .plan li{font-size:17px;padding:14px 0 14px 30px}
+#preco .plan li:before{top:21px}
+#preco .plan .btn{min-height:64px;font-size:18px}
+#preco .plan:not(.law){box-shadow:0 0 0 1.5px var(--ink),0 40px 80px -40px rgba(0,0,0,.35)}
+#preco .plan.law h3{font-size:36px!important}#preco .plan.law{background:#fff;box-shadow:0 0 0 1px var(--line)}
+@media(max-width:960px){#preco .pricewrap{grid-template-columns:minmax(0,1fr)}#preco .plan{min-height:0}}
+@media(max-width:600px){#preco{padding:80px 0}#preco h2{font-size:30px}#preco>.wrap>p{font-size:16px}#preco .plan{padding:32px 24px;border-radius:32px}#preco .amt{font-size:80px}#preco .plan li{font-size:16px}}
+
+/* Stoic mobile reference — scoped to Elísio, original content retained. */
+@media(max-width:600px){
+ :root{--soft:#f1f2f3;--muted:#666;--line:#e3e4e5}
+ main>section{background:#fff;padding:80px 0}
+ main>section.g{background:#f1f2f3}
+ main>section.hero{padding:0 0 48px}
+ main>section.why{background:#f1f2f3;padding:112px 0 96px;color:#2a2a2a}
+ .why>.wrap>h2,.why>.wrap>p{text-align:left;margin-left:9px;margin-right:9px}
+ .why>.wrap>h2{font-size:clamp(20px,4.8vw,26px);line-height:1.2;letter-spacing:-.02em;margin-bottom:12px;text-wrap:initial}
+ .why>.wrap>p{font-size:16px;line-height:1.4;color:#666;margin-bottom:0}
+ .why .grid3{margin:46px -16px 0;padding:4px 16px 8px;gap:16px;scroll-padding-inline:16px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+ .why .orb{width:170px;height:237px;flex:0 0 170px;border:0;border-radius:100vw;background:#fff;box-shadow:none;padding:32px 12px 28px;display:grid;grid-template-rows:56px 1fr 32px;justify-items:center;align-items:center;gap:8px;color:#2a2a2a;scroll-snap-align:start}
+ .why .orb svg{width:56px;height:56px;color:#111}
+ .why .orb h3{font-size:16px;line-height:1.2;letter-spacing:-.015em;max-width:145px;margin:0;align-self:end;padding-bottom:6px}
+ .why .orb .more{font-size:15px;font-weight:400;line-height:1.2;min-height:32px;color:#555;white-space:normal;justify-content:center;gap:4px}
+ .why .orb p{display:none}
+ .why .swipebar{display:none}
+ main>section.verse{background:#f1f2f3;padding:32px 0 64px}
+ main>section.priv{background:#fff;padding:96px 0}
+ main>section.try{background:#f1f2f3;padding:88px 0}
+ main>section#diagnostico{background:#fff;padding:88px 0}
+ main>section#recursos{background:#f1f2f3;padding:88px 0}
+ main>section.week{background:#fff;padding:48px 0 64px}
+ main>section#preco{background:#f1f2f3;padding:88px 0}
+ main>section.close{background:#fff;padding:88px 0}
+ main>section#duvidas{background:#f1f2f3;padding:88px 0}
+ main>section.qr{display:none}
+}
+/* da seção "Como o Elísio ajuda a família" em diante, tudo no mesmo cinza (o bloco preto continua preto) */
+main>section.why~section,main>section.why{background:#f1f2f3!important}
+/* botão de contorno antes do bloco da semana, como o "Read more" da Stoic */
+.outline-wrap{display:flex;justify-content:center;margin-top:56px}
+.btn-outline{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:0 44px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:500 20px/1.2 "Host Grotesk",sans-serif;text-decoration:none;transition:background-color .25s,color .25s,transform .4s cubic-bezier(.22,1.4,.36,1)}
+@media (hover:hover) and (pointer:fine){.btn-outline:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}}
+.btn-outline:active{transform:scale(.98)}
+@media(max-width:600px){.outline-wrap{margin-top:40px}.btn-outline{min-height:58px;padding:0 32px;font-size:18px}}
+#preco .plan.law{background:#fff}
+/* celular: o texto "Diagnóstico guiado" vem antes da calculadora */
+@media(max-width:600px){.try .wrap>div:last-child{order:-1}}
+.priv .outline-wrap,.try .outline-wrap,#diagnostico>.outline-wrap{margin-top:72px}
+@media(max-width:600px){.priv .outline-wrap,.try .outline-wrap,#diagnostico>.outline-wrap{margin-top:40px}}
+/* flecha para baixo (ícone arrow-down do Lucide) nas pílulas que levam ao diagnóstico logo abaixo */
+.outline-wrap.has-dn{flex-direction:column;align-items:center;gap:14px}
+.outline-wrap .dn{display:block;width:26px;height:26px;color:var(--ink);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){.outline-wrap .dn{width:24px;height:24px}}
+/* plano família: deixar claro que é pagamento único */
+.plan .once{display:inline-block;margin-left:10px;padding:5px 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;letter-spacing:0;vertical-align:middle}
+.plan .per{font-size:18px;margin:4px 0 10px}
+.plan .per b{font-weight:700}
+/* nota manuscrita: um pouco maior no computador; no celular fica embaixo do card, então a seta aponta para cima */
+@media(min-width:961px){.hand{font-size:24px}.hand span{white-space:nowrap}}
+.hand .hm{display:none}
+@media(max-width:960px){.hand .hd{display:none}.hand .hm{display:block;transform:none!important;width:96px;height:70px;margin-bottom:28px}}
+/* Elísio guardião: a cena fica embaixo do cofre, no lugar do cadeado estático */
+.vault elisio-guarda{position:absolute;right:-40px;bottom:-40px;width:min(520px,110%);z-index:0}
+@media(max-width:960px){.vault elisio-guarda{position:static;width:100%;max-width:440px;margin-top:8px}}
+.res elisio-plano{width:min(300px,80%);margin:0 auto 4px}
+/* fim da página: rodapé escuro e o Elísio sentado na linha, refletido em branco embaixo */
+footer{background:#111;color:#9a9a9a;border-top:200px solid #f1f2f3!important;margin-top:0;padding-top:0}
+footer a{color:#f1f2f3}
+footer .fwrap{display:block;height:0}
+footer .fart{display:block;width:150px;height:auto;transform:translateY(-50%);margin-left:-6px}
+footer .fwrap+.wrap{padding-top:260px}
+@media(max-width:600px){footer{border-top-width:150px!important}footer .fart{width:92px}footer .fwrap+.wrap{padding-top:180px}}
+/* sem faixa branca: nada vaza na horizontal e o rodapé escuro vai até o fim da página */
+html{overflow-x:clip}
+body{padding-bottom:0!important}
+footer{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))!important}
+/* fim da página: o botão aparece no rodapé, inteiro e fora da barra do Safari; o fixo some quando ele aparece */
+footer .fendw{flex-basis:100%;display:flex;justify-content:center;margin:0 0 48px}
+footer .fend{display:inline-flex;justify-content:center;align-items:center;padding:0 32px;margin:0;background:#fff;color:var(--ink);font-weight:600;min-height:56px}
+footer .fend::after{content:"\203A";font-size:22px;margin-left:10px}
+@media(max-width:600px){footer .fend{max-width:none;width:100%}}
+.fab{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.fab.atend{transform:translate(-50%,140%)!important}
+/* diagnóstico: todos os passos com a mesma altura, botão Continuar sempre no mesmo lugar */
+.step:not(.res).on{display:flex;flex-direction:column;min-height:var(--stepH,0px)}
+.step:not(.res) [data-next]{margin-top:auto}
+.step:not(.res) [data-next]:not(:first-child){margin-top:auto}
+/* computador: card do diagnóstico mais largo e mais respiro antes do botão */
+@media(min-width:601px){.flow{max-width:740px;padding-left:48px;padding-right:48px}.step:not(.res)>:nth-last-child(2){margin-bottom:48px}}
+/* cards "Acha bens e seguros" e "Guarda os documentos": listas animadas no mesmo estilo do card das empresas */
+.busca-w{position:relative;align-self:stretch}
+.mini.busca,.mini.cofre{height:196px;overflow:hidden}
+.mini.busca .pill{transition:background-color .5s,color .5s}
+.busca-w .lupa{position:absolute;right:-10px;top:4px;width:30px;height:30px;border-radius:50%;background:var(--card);box-shadow:0 2px 12px rgba(0,0,0,.12);display:grid;place-items:center;opacity:0;z-index:2;pointer-events:none}
+.busca-w .lupa svg,.mini.cofre .fi{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mini.cofre li{justify-content:flex-start;gap:10px;background:var(--soft);border:0;border-radius:14px;padding:10px 12px;margin-bottom:8px;opacity:0}
+.mini.cofre .dn2{flex:1;font-size:14px;font-weight:600;line-height:1.25}
+.mini.cofre small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.mini.cofre .pill{background:var(--card);color:var(--ink)}
+.cofre-n .cad{width:16px;height:18px;color:var(--ink);overflow:visible}
+.cofre-n .alca{transform-origin:18px 12px;transform:translate(2px,-4px) rotate(22deg)}
+.cofre-n .cs b{color:var(--ink)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#topo" aria-label="Elísio, início"><span translate="no">elísio<i>.</i></span></a>
+  <nav class="links" id="menu" aria-label="Seções"><a href="#proposta">Como ajuda</a><a href="#diagnostico">Diagnóstico</a><a href="#recursos">O que o app faz</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="btn sm" href="#diagnostico">Fazer o diagnóstico grátis</a>
+  <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</div></header>
+
+<main id="main">
+<section class="hero" id="topo"><div class="wrap" data-enter>
+  <div class="hcell hl">
+    <h1>Vocês cuidam uns dos outros. <b>O Elísio cuida da papelada.</b></h1>
+    <p class="hlead">Veja os prazos que já estão correndo, cancele as contas da pessoa de uma vez e encontre o dinheiro que ficou esquecido. Sem juridiquês.</p>
+    <div class="acts"><a class="btn mono" href="#diagnostico"><span class="hide-m">Fazer o </span>diagnóstico <span aria-hidden="true">→</span></a><a class="see" href="#proposta"><span class="hide-m">Ver </span>como funciona <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M6.5 5v6l4.5-3z" fill="#fff"/></svg></a></div>
+  </div>
+  <div class="hcell hr"><elisio-cena class="etch" style="aspect-ratio:8/5"></elisio-cena></div>
+  <div class="hcell hb"><p style="max-width:30ch">Feito para quem acabou de perder alguém e não sabe por onde começar.</p><a class="down" href="#proposta" aria-label="Descer para a próxima seção"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+  <div class="hcell hs">
+    <dl class="stats">
+      <div><dt><b>Prazo do inventário</b><span>a partir do falecimento</span></dt><dd>2&nbsp;meses</dd></div>
+      <div><dt><b>Multa do ITCMD em SP</b><span>se passar de 180 dias</span></dt><dd>20%</dd></div>
+      <div><dt><b>Esquecidos em bancos</b><span>inclusive de quem já faleceu</span></dt><dd>R$&nbsp;6&nbsp;bi</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="why g" id="proposta"><div class="wrap">
+  <h2 class="c"><b>Como o Elísio ajuda a família</b></h2>
+  <p class="c muted">Em poucos minutos por dia, no celular, vocês conseguem:</p>
+  <div class="grid3">
+    <article class="card orb">
+      <svg viewBox="0 0 60 60" aria-hidden="true"><rect x="6" y="14" width="48" height="34" rx="6" fill="currentColor"/><path d="M8 18l22 16 22-16" fill="none" stroke="var(--card)" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="14" r="10" fill="var(--card)"/><path d="M44 10l8 8M52 10l-8 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      <h3>Parar as cobranças</h3>
+      <p>Celular, streaming e planos param de cobrar em dias.</p>
+      <a class="more" href="#recursos">Saiba mais</a>
+    </article>
+    <article class="card orb">
+      <svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="12" width="44" height="40" rx="7" fill="currentColor"/><path d="M18 6v12M42 6v12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M8 24h44" stroke="var(--card)" stroke-width="3"/><path d="M22 38l6 6 12-12" fill="none" stroke="var(--card)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>Não perder nenhum prazo</h3>
+      <p>Inventário, INSS e imposto, com lembretes no WhatsApp.</p>
+      <a class="more" href="#diagnostico">Saiba mais</a>
+    </article>
+    <article class="card orb">
+      <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="25" cy="25" r="17" fill="currentColor"/><path d="M38 38l14 14" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M25 16v18M16 25h18" stroke="var(--card)" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <h3>Achar o que foi esquecido</h3>
+      <p>Seguros, contas e valores que a família não conhecia.</p>
+      <a class="more" href="#recursos">Saiba mais</a>
+    </article>
+  </div>
+  <div class="swipebar" aria-hidden="true"><i></i></div>
+</div></section>
+
+<section class="verse" aria-label="Não temas, porque eu sou contigo. Isaías 41:10">
+  <elisio-verso></elisio-verso>
+</section>
+
+<section class="priv g" id="seguranca"><div class="wrap">
+  <div>
+    <p class="kicker">Privado e seguro</p>
+    <h2>Os documentos da família ficam só com a família.</h2>
+    <p>Certidões e comprovantes ficam criptografados, em servidores no Brasil. Só quem você convidar vê o caso, e cada acesso fica registrado.</p>
+    <p>Quando o caso termina, tudo é apagado em 12 meses, com aviso antes para você baixar o que quiser.</p>
+  </div>
+  <div class="vault">
+    
+    <div class="card">
+      <div class="vhead"><span>Cofre do caso</span><span>3 familiares</span></div>
+      <div class="doc dark"><b>Certidão de óbito</b><small>Enviada por Marina · hoje</small><div class="tags"><span class="tag">Validada</span><span class="tag">Anexada a 13 pedidos</span></div></div>
+      <div class="doc"><b>Busca de testamento</b><small>CENSEC · vale até 07/03</small></div>
+      <div class="doc"><b>RG e CPF dos herdeiros</b><small>4 arquivos</small></div>
+    </div>
+    <elisio-guarda></elisio-guarda>
+  </div>
+</div>
+<div class="outline-wrap has-dn"><a class="btn-outline" href="#diagnostico">Começar meu diagnóstico</a><svg class="dn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></div></section>
+
+<section class="try" id="experimente"><div class="wrap">
+  <div class="card teaser">
+    <h3>Quanto tempo falta para <b>abrir o inventário?</b></h3>
+    <div class="field"><label for="qdt">Data do falecimento</label><input type="date" id="qdt" name="data_rapida" autocomplete="off"></div>
+    <button class="btn full" type="button" id="qgo">Calcular o prazo</button>
+    <output id="qout" for="qdt" aria-live="polite"></output>
+  </div>
+  <div class="hand" aria-hidden="true"><span>Teste com<br>a data real</span><svg class="hd" viewBox="0 0 110 80"><path d="M100 6C96 40 70 66 10 70M10 70l12-9M10 70l13 6"/></svg><svg class="hm" viewBox="0 0 110 80"><path d="M6 74C40 74 60 72 74 64C88 54 94 44 94 12M86 19l8-9 8 9"/></svg></div>
+  <div>
+    <p class="kicker">Diagnóstico guiado</p>
+    <h2>Simples e feito para o seu caso. Sem juridiquês.</h2>
+    <p>Quatro perguntas viram um plano com datas, o imposto estimado e o que dá para resolver sem advogado.</p>
+  </div>
+</div>
+<div class="outline-wrap has-dn"><a class="btn-outline" href="#diagnostico">Seguir para o diagnóstico</a><svg class="dn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></div></section>
+
+<section class="g" id="diagnostico"><div class="wrap">
+  <h2 class="c">Diagnóstico grátis <b>em quatro etapas</b></h2>
+  <p class="c muted">Os prazos aparecem em datas reais, contados do dia do falecimento.</p>
+  <div class="card flow" id="flow">
+    <div class="top">
+      <button class="back" id="back" type="button" aria-label="Voltar uma etapa" hidden>&larr;</button>
+      <div class="prog" aria-hidden="true"><b id="bar" style="width:25%"></b></div>
+      <span class="count" id="count">1 de 4</span>
+    </div>
+
+    <div class="step on" data-s="1">
+      <h3>Onde a pessoa <b>morava?</b></h3>
+      <p class="sub">O imposto sobre a herança muda de estado para estado.</p>
+      <div class="tiles" id="ufs" role="group" aria-label="Estado"></div>
+      <button class="btn full" type="button" data-next>Continuar</button>
+    </div>
+
+    <div class="step" data-s="2">
+      <h3>Quando foi o <b>falecimento?</b></h3>
+      <p class="sub">Todos os prazos contam a partir desta data.</p>
+      <div class="field"><label for="dt">Data do falecimento</label><input type="date" id="dt" name="data_falecimento" autocomplete="off"></div>
+      <button class="btn full" type="button" data-next>Continuar</button>
+    </div>
+
+    <div class="step" data-s="3">
+      <h3>Quanto valem os <b>bens, mais ou menos?</b></h3>
+      <p class="sub">Imóveis, carros, saldos e investimentos. Uma estimativa basta.</p>
+      <div class="field"><label for="val">Valor aproximado</label><div class="money"><span>R$</span><input type="text" id="val" name="valor_bens" inputmode="numeric" autocomplete="off"></div></div>
+      <div class="chips" role="group" aria-label="Valores comuns"><button class="chip" type="button" data-v="0">Nenhum bem</button><button class="chip" type="button" data-v="150000">R$&nbsp;150 mil</button><button class="chip" type="button" data-v="450000">R$&nbsp;450 mil</button><button class="chip" type="button" data-v="1000000">R$&nbsp;1 milhão</button></div>
+      <button class="btn full" type="button" data-next>Continuar</button>
+    </div>
+
+    <div class="step" data-s="4">
+      <h3>O que a pessoa <b>deixou?</b></h3>
+      <p class="sub">Marque tudo o que se aplica.</p>
+      <div class="tiles two" role="group" aria-label="Situação">
+        <button class="tile" type="button" data-k="imo" aria-pressed="false">Imóvel<small>casa, apartamento, terreno</small></button>
+        <button class="tile" type="button" data-k="vei" aria-pressed="false">Veículo<small>carro ou moto</small></button>
+        <button class="tile" type="button" data-k="men" aria-pressed="false">Filhos menores<small>menos de 18 anos</small></button>
+        <button class="tile" type="button" data-k="tes" aria-pressed="false">Testamento<small>feito em cartório</small></button>
+      </div>
+      <button class="btn full" type="button" data-next>Ver meu plano</button>
+    </div>
+
+    <div class="step res" data-s="5" aria-live="polite">
+      <elisio-plano></elisio-plano>
+      <h3 class="c">Seu plano <b>está pronto</b></h3>
+      <div class="figs">
+        <div class="fg w"><div class="k">Abrir o inventário</div><div class="v" id="fDias"></div><div class="s" id="fData"></div></div>
+        <div class="fg"><div class="k">ITCMD estimado</div><div class="v" id="fItcmd"></div><div class="s" id="fAliq"></div></div>
+      </div>
+      <ol class="tl" id="tl"></ol>
+      <p class="note" id="nota"></p>
+      <a class="btn full" href="#preco">Receber o plano completo por R$&nbsp;97</a>
+      <button class="again" type="button" id="again">Refazer o diagnóstico</button>
+    </div>
+  </div>
+</div>
+<div class="outline-wrap"><a class="btn-outline" href="#diagnostico">Fazer meu diagnóstico agora</a></div></section>
+
+<section class="" id="recursos"><div class="wrap">
+  <h2 class="c">O que o app faz <b>pela família</b></h2>
+  <p class="c muted">Três tarefas que hoje tomam semanas de telefonemas e filas.</p>
+  <div class="grid3">
+    <article class="card feat">
+      <svg class="draw" viewBox="0 0 64 56" aria-hidden="true"><path d="M8 14h48v32H8zM8 14l24 18 24-18"/></svg>
+      <h3>Cancela contas em lote</h3>
+      <p>O pedido sai pelo canal oficial de cada empresa, com a certidão de óbito anexada, e é reenviado se ninguém responder em 10 dias.</p>
+      <ul class="mini lote" aria-label="Exemplo de pedidos de cancelamento"><li>Netflix <span class="pill wait">Enviado</span></li><li>Vivo <span class="pill wait">Aguardando</span></li><li>Claro <span class="pill ok">Cancelado</span></li><li>Bradesco Saúde <span class="pill late">Ação sua</span></li></ul>
+      <p class="lote-n" aria-live="off"><i aria-hidden="true"></i><span><b>14</b> empresas avisadas</span></p>
+    </article>
+    <article class="card feat">
+      <svg class="draw" viewBox="0 0 64 56" aria-hidden="true"><path d="M26 40a14 14 0 1 1 10-4l14 14"/><path d="M20 26h12M26 20v12"/></svg>
+      <h3>Acha bens e seguros</h3>
+      <p>Guia passo a passo pelas consultas oficiais: Banco Central, CNseg, CENSEC e INSS. O que aparecer vai para a lista do inventário.</p>
+      <div class="busca-w"><span class="lupa" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></span>
+      <ul class="mini busca" aria-label="Exemplo de consultas oficiais"><li>Banco Central <span class="pill wait" data-ok="Valores achados">Na fila</span></li><li>CNseg <span class="pill wait" data-ok="Seguro achado">Na fila</span></li><li>CENSEC <span class="pill wait" data-ok="Sem testamento">Na fila</span></li><li>INSS <span class="pill wait" data-ok="Pensão possível">Na fila</span></li></ul></div>
+      <p class="lote-n"><i aria-hidden="true"></i><span><b class="bn">0</b> de 4 consultas feitas</span></p>
+    </article>
+    <article class="card feat">
+      <svg class="draw" viewBox="0 0 64 56" aria-hidden="true"><path d="M14 8h28l10 10v32H14zM42 8v10h10M22 30h22M22 38h16"/></svg>
+      <h3>Guarda os documentos</h3>
+      <p>Certidões e comprovantes num cofre criptografado no Brasil, com aviso de validade e acesso só para quem você convidar.</p>
+      <ul class="mini cofre" aria-label="Exemplo de documentos guardados"><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg><span class="dn2">Certidão de óbito<small>PDF · 1 arquivo</small></span><span class="pill ok">Salvo</span></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg><span class="dn2">Documentos dos herdeiros<small>PDF · 4 arquivos</small></span><span class="pill ok">Salvo</span></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg><span class="dn2">Comprovantes<small>PDF · 2 arquivos</small></span><span class="pill ok">Salvo</span></li></ul>
+      <p class="lote-n cofre-n"><svg class="cad" viewBox="0 0 24 26" aria-hidden="true"><path class="alca" d="M6 12V7a6 6 0 0 1 12 0v5" fill="none" stroke="currentColor" stroke-width="3"/><rect x="3" y="11" width="18" height="14" rx="4" fill="currentColor"/><circle cx="12" cy="17" r="2" fill="#fff"/></svg><span class="cs">Guardando…</span></p>
+    </article>
+  </div>
+  <div class="swipebar" aria-hidden="true"><i></i></div>
+  <div class="outline-wrap"><a class="btn-outline" href="#diagnostico">Ver os prazos do meu caso</a></div>
+</div></section>
+
+<section class="week"><div class="wrap">
+  <div class="blk">
+    <div class="row">
+      <h2>o passo desta semana: <span id="wkTheme">parar as cobranças</span></h2>
+      <div><p>Cada semana o Elísio mostra uma tarefa por vez, na ordem certa, para a família não se perder.</p><a class="btn" href="#recursos">Ver o que o app faz</a></div>
+    </div>
+    <div class="duo">
+      <article class="tile2 a"><span class="when" id="wk1">Passo de hoje</span><div><div class="idea">Cancelamentos, <b>por onde começar</b></div><strong>Liste os serviços que aparecem na fatura do cartão.</strong></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+      <article class="tile2 b"><span class="when" id="wk2">Lembrete de hoje</span><div><div class="idea">Prazos, <b>seguro de vida</b></div><strong>O seguro de vida costuma prescrever em 3 anos. Consulte a CNseg.</strong><span class="src">Consulta gratuita no site da CNseg</span></div><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+    </div>
+  </div>
+</div></section>
+
+<section class="g" id="preco"><div class="wrap">
+  <h2 class="c">Um plano por família, <b>R$&nbsp;97 uma vez só</b></h2>
+  <p class="c muted">Você paga uma vez e pronto: acesso por 12 meses para até cinco familiares. Tudo é feito no app, sem atendimento por telefone.</p>
+  <div class="pricewrap">
+    <div class="card plan">
+      <div class="k muted">Plano família <span class="once">Pagamento único</span></div>
+      <div class="amt">R$&nbsp;97</div>
+      <p class="per"><b>Uma vez só.</b> Sem mensalidade e sem renovação automática.</p>
+      <p class="muted">Se não servir, devolvemos o valor em até 7 dias.</p>
+      <ul>
+        <li>Linha do tempo de prazos</li><li>Checklist de descoberta</li><li>Simulador do ITCMD</li><li>Cofre de documentos</li><li>Guias de legado digital</li><li>Cancelamento em lote</li><li>Rastreio e reenvio</li><li>Relatório final em PDF</li>
+      </ul>
+      <a class="btn full" href="mailto:contato@elisio.example?subject=Quero%20o%20plano%20de%20R%2497">Pagar R$&nbsp;97 uma vez</a>
+    </div>
+    <div class="card plan law">
+      <div class="k muted">Para escritórios de advocacia</div>
+      <h3 style="font-size:32px;margin:10px 0 8px">Plano <b>advogado</b></h3>
+      <p class="muted"><b style="color:var(--ink)">Assinatura mensal</b> para quem faz inventário.</p>
+      <ul><li>Casos de famílias do Elísio, com os documentos já reunidos</li><li>Dossiê do caso pronto para o cartório</li><li>Portal de coleta de documentos dos seus clientes</li></ul>
+      <a class="btn two full" href="mailto:advogados@elisio.example?subject=Plano%20para%20advogados">Pedir acesso para o escritório</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="qr" id="celular"><div class="wrap">
+  <div><h2>Leia o código e continue o diagnóstico no celular.</h2><p class="muted">O Elísio funciona no navegador do celular, sem instalar nada. Abra a câmera e leia o código para continuar de onde parou.</p></div>
+  <div class="card qrbox" id="qrbox" role="img" aria-label="Código QR para abrir o Elísio no celular"><svg viewBox="0 0 33 33" width="100%" height="100%" shape-rendering="crispEdges" aria-hidden="true"><path fill="#111" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM22 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM21 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM28 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM13 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM31 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM31 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM26 14h1v1h-1zM29 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM7 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM0 16h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM11 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM10 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM0 19h1v1h-1zM2 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM10 21h1v1h-1zM13 21h1v1h-1zM23 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM23 22h1v1h-1zM26 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM0 23h1v1h-1zM3 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM3 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM20 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM29 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM11 30h1v1h-1zM15 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM25 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM30 31h1v1h-1zM31 31h1v1h-1zM32 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1z"/></svg></div>
+</div></section>
+
+<section class="close"><div class="wrap">
+  <h2>Comece pelo diagnóstico, <b>de graça</b></h2>
+  <p class="muted">Quatro perguntas mostram os prazos do seu caso, o que dá para cancelar e onde procurar dinheiro esquecido. Funciona no celular e no computador, sem instalar nada.</p>
+  <div class="acts2"><a class="btn" href="#diagnostico">Fazer o diagnóstico grátis</a><a class="btn ghost" href="#preco">Ver o preço</a></div>
+</div></section>
+<section class="g" id="duvidas"><div class="wrap">
+  <h2 class="c">Dúvidas <b>frequentes</b></h2>
+  <div class="card faq">
+    <details open><summary>Preciso de advogado?</summary><p>Para cancelar contas e descobrir bens, não. Para fazer o inventário e dividir os bens, sim. O diagnóstico mostra qual é o seu caso.</p></details>
+    <details><summary>As empresas aceitam o pedido feito pelo app?</summary><p>O pedido sai em seu nome, pelo canal oficial de cada empresa, com a certidão de óbito e a sua declaração de herdeiro.</p></details>
+    <details><summary>Quem pode usar?</summary><p>Herdeiros ou quem eles autorizarem. O acesso é feito com a sua conta gov.br e um documento que prove o parentesco.</p></details>
+    <details><summary>Como os documentos ficam guardados?</summary><p>Criptografados, em servidores no Brasil. Só quem você convidar vê o caso, e tudo é apagado 12 meses depois do fim.</p></details>
+    <details><summary>O Elísio dá orientação jurídica?</summary><p>Não. O simulador é uma estimativa. Saques e partilha dependem do inventário, feito por advogado.</p></details>
+  </div>
+</div></section>
+</main>
+<a class="btn fab" id="fab" href="#diagnostico">Fazer o diagnóstico grátis</a>
+
+<footer><div class="wrap fwrap"><svg class="fart" viewBox="20 0 190 400" aria-hidden="true"><g transform="translate(0 12)"><g > <g><path d="M64 172 C40 172 28 150 36 128 C38 122 44 120 48 124" stroke="#2a2523" stroke-width="15" fill="none" stroke-linecap="round"/></g> <path d="M98 96 C76 124 58 154 60 178 C61 186 66 188 74 188 L146 188 C152 188 156 184 152 176 C150 150 150 124 142 100 Z" fill="#2a2523"/> <circle cx="70" cy="183" r="9" fill="#2a2523"/><ellipse cx="152" cy="181" rx="12" ry="8" fill="#2a2523"/> <path d="M88 160 C96 142 124 140 128 160 C131 174 122 184 108 186" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/> <path d="M140 132 L140 178" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/> <g transform="translate(120 100)"><g><path d="M-24 2 C-8 8 10 8 24 2" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><circle cx="24" cy="4" r="3.2" fill="none" stroke="#fff" stroke-width="2.4"/><g transform="rotate(0)"> <path d="M-36 -62 C-44 -58 -46 -50 -42 -44 C-36 -48 -32 -54 -30 -60 Z" fill="#2a2523"/> <circle cx="-6" cy="-40" r="34" fill="#2a2523"/> <ellipse cx="38" cy="-32" rx="28" ry="23" fill="#2a2523"/> <path d="M-4 -74 C-6 -84 4 -90 14 -86 C6 -84 2 -80 2 -72 Z" fill="#2a2523"/> <g  transform="rotate(0 -10 -62)"> <path d="M-12 -68 C-38 -62 -52 -30 -48 -6 C-46 10 -30 16 -20 8 C-10 0 -4 -30 -6 -60 Z" fill="#2a2523"/> <path d="M-6 -56 C-4 -30 -8 -6 -18 4 C-26 10 -36 9 -42 2" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/> </g> <g opacity="0"><path d="M13 -48 L17 -39 M25 -50 L29 -41" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.8"/></g><g opacity="0"><path d="M11 -40 Q15 -46 19 -40 M23 -42 Q27 -48 31 -42" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/></g><g opacity="1"><path d="M11 -43 Q15 -38 19 -43 M23 -45 Q27 -40 31 -45" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/></g> </g><path opacity="1" d="M36 -20 Q42 -15 48 -20" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g></g></g></g><g transform="translate(0 388) scale(1 -1)"><g > <g><path d="M64 172 C40 172 28 150 36 128 C38 122 44 120 48 124" stroke="#f6f2ee" stroke-width="15" fill="none" stroke-linecap="round"/></g> <path d="M98 96 C76 124 58 154 60 178 C61 186 66 188 74 188 L146 188 C152 188 156 184 152 176 C150 150 150 124 142 100 Z" fill="#f6f2ee"/> <circle cx="70" cy="183" r="9" fill="#f6f2ee"/><ellipse cx="152" cy="181" rx="12" ry="8" fill="#f6f2ee"/> <path d="M88 160 C96 142 124 140 128 160 C131 174 122 184 108 186" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/> <path d="M140 132 L140 178" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/> <g transform="translate(120 100)"><g><path d="M-24 2 C-8 8 10 8 24 2" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><circle cx="24" cy="4" r="3.2" fill="none" stroke="#111" stroke-width="2.4"/><g transform="rotate(0)"> <path d="M-36 -62 C-44 -58 -46 -50 -42 -44 C-36 -48 -32 -54 -30 -60 Z" fill="#f6f2ee"/> <circle cx="-6" cy="-40" r="34" fill="#f6f2ee"/> <ellipse cx="38" cy="-32" rx="28" ry="23" fill="#f6f2ee"/> <path d="M-4 -74 C-6 -84 4 -90 14 -86 C6 -84 2 -80 2 -72 Z" fill="#f6f2ee"/> <g  transform="rotate(0 -10 -62)"> <path d="M-12 -68 C-38 -62 -52 -30 -48 -6 C-46 10 -30 16 -20 8 C-10 0 -4 -30 -6 -60 Z" fill="#f6f2ee"/> <path d="M-6 -56 C-4 -30 -8 -6 -18 4 C-26 10 -36 9 -42 2" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/> </g> <g opacity="0"><path d="M13 -48 L17 -39 M25 -50 L29 -41" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.8"/></g><g opacity="0"><path d="M11 -40 Q15 -46 19 -40 M23 -42 Q27 -48 31 -42" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/></g><g opacity="1"><path d="M11 -43 Q15 -38 19 -43 M23 -45 Q27 -40 31 -45" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/></g> </g><path opacity="1" d="M36 -20 Q42 -15 48 -20" stroke="#111" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g></g></g></g></svg></div><div class="wrap">
+  <div class="fendw"><a class="btn fend" href="#diagnostico">Fazer o diagnóstico grátis</a></div>
+  <div><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a><a href="mailto:contato@elisio.example">Fale com a gente</a></div>
+  <div><span translate="no">Elísio</span> © 2026 · <a href="#duvidas">Privacidade</a><a href="#duvidas">Termos</a></div>
+<p class="cred">Fontes dos números: Código de Processo Civil, art. 611; Lei paulista 10.705/2000, art. 21; Banco Central, Valores a Receber, setembro de 2026.<br>Fotos dos cards: Imleedh Ali, Artem Balashevsky, David Monje, Conservation Commons, Skyler Smith, Branimir Balogović, Alain Gehri, Vivek Vg e Hongjin Wang, via <a href="https://unsplash.com/license">Unsplash</a>.</p>
+</div></footer>
+
+<script>
+{
+const UF=[["SP","São Paulo",.04,.04,true],["RJ","Rio de Janeiro",.04,.08,false],["MG","Minas Gerais",.05,.05,false],["PR","Paraná",.04,.04,false],["RS","Rio Grande do Sul",0,.06,false],["OU","Outro estado",.02,.08,false]];
+const $=id=>document.getElementById(id);
+const brl=n=>new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0}).format(Math.round(n));
+const dm=d=>new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit"}).format(d);
+const full=d=>new Intl.DateTimeFormat("pt-BR",{day:"numeric",month:"long"}).format(d);
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const addM=(d,n)=>{const x=new Date(d);x.setMonth(x.getMonth()+n);return x};
+const today=new Date();today.setHours(0,0,0,0);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const st={uf:"SP",dt:iso(add(today,-14)),val:"450.000",imo:true,vei:false,men:false,tes:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem("elisio-diag")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("elisio-diag",JSON.stringify(st))}catch(e){}};
+$("ufs").innerHTML=UF.map(u=>`<button class="tile" type="button" data-uf="${u[0]}" aria-pressed="false">${u[0]==="OU"?"Outro":u[0]}<small>${u[0]==="OU"?"estado":u[1]}</small></button>`).join("");
+const sync=()=>{document.querySelectorAll("[data-uf]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.uf===st.uf));document.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed",!!st[b.dataset.k]))};
+$("dt").value=st.dt;$("val").value=st.val;sync();
+let step=1;
+const go=n=>{step=n;document.querySelectorAll(".step").forEach(s=>s.classList.toggle("on",+s.dataset.s===n));$("bar").style.width=Math.min(n,4)/4*100+"%";$("count").textContent=n>4?"Pronto":n+" de 4";$("back").hidden=n===1;if(n===5)render()};
+document.querySelectorAll("[data-next]").forEach(b=>b.addEventListener("click",()=>go(step+1)));
+$("back").addEventListener("click",()=>go(Math.max(1,step-1)));
+$("again").addEventListener("click",()=>go(1));
+$("ufs").addEventListener("click",e=>{const b=e.target.closest("[data-uf]");if(!b)return;st.uf=b.dataset.uf;sync();save()});
+document.querySelectorAll("[data-k]").forEach(b=>b.addEventListener("click",()=>{st[b.dataset.k]=!st[b.dataset.k];sync();save()}));
+$("dt").addEventListener("input",()=>{st.dt=$("dt").value;save()});
+const num=()=>Number(($("val").value||"0").replace(/\D/g,""))||0;
+$("val").addEventListener("input",()=>{const n=num();$("val").value=n?n.toLocaleString("pt-BR"):"";st.val=$("val").value;save()});
+document.querySelectorAll("[data-v]").forEach(b=>b.addEventListener("click",()=>{const n=+b.dataset.v;$("val").value=n?n.toLocaleString("pt-BR"):"0";st.val=$("val").value;save()}));
+
+const qdt=$("qdt");qdt.value=st.dt;
+$("qgo").addEventListener("click",()=>{const p=(qdt.value||"").split("-").map(Number);if(p.length!==3||!p[0]){$("qout").textContent="Escolha a data do falecimento.";return}let d=new Date(p[0],p[1]-1,p[2]);if(d>today)d=today;const inv=addM(d,2),n=Math.round((inv-today)/864e5);st.dt=qdt.value;$("dt").value=qdt.value;save();$("qout").innerHTML=n>=0?`<b>${n} ${n===1?"dia":"dias"}</b>até ${full(inv)}. O diagnóstico abaixo já usa esta data.`:`<b>Prazo vencido</b>desde ${full(inv)}. Abrir logo contém a multa.`});
+const wd=new Intl.DateTimeFormat("pt-BR",{day:"numeric",month:"long"}).format(today);
+$("wk1").textContent="Passo de hoje · "+wd;$("wk2").textContent="Lembrete de hoje · "+wd;
+const fab=$("fab"),hero=document.querySelector(".hero"),diag=$("diagnostico"),vis=new Set();
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));fab.classList.toggle("show",reach&&vis.size===0)},{threshold:.15});
+io.observe(diag);io.observe(document.querySelector(".close"));
+/* o botão fixo só aparece quando "Como o Elísio ajuda a família" está enquadrada na tela (topo da seção no topo da janela) */
+const why=$("proposta");let reach=false;const fabUp=()=>{const r=why&&why.getBoundingClientRect().top<=80;if(r!==reach){reach=r;fab.classList.toggle("show",reach&&vis.size===0)}};addEventListener("scroll",fabUp,{passive:true});fabUp();
+function render(){
+  const u=UF.find(x=>x[0]===st.uf)||UF[0];
+  const p=(st.dt||"").split("-").map(Number);
+  let d=p.length===3&&p[0]?new Date(p[0],p[1]-1,p[2]):add(today,-14);
+  if(d>today)d=today;
+  const v=num(),inv=addM(d,2),left=Math.round((inv-today)/864e5);
+  $("fDias").textContent=left>=0?left+(left===1?" dia":" dias"):"Vencido";
+  $("fData").textContent=left>=0?"até "+full(inv):"desde "+full(inv);
+  $("fItcmd").textContent=u[2]===u[3]?brl(v*u[2]):brl(v*u[2])+" a "+brl(v*u[3]);
+  $("fAliq").textContent=u[2]===u[3]?(u[2]*100).toLocaleString("pt-BR")+"% em "+u[1]:(u[2]*100)+"% a "+(u[3]*100)+"% em "+u[1];
+  const ev=[[today,"Cancelar as contas privadas","Celular, streaming e planos cobram até serem avisados."],[add(d,90),"Pedir a pensão no INSS","Até aqui, o pagamento conta desde o falecimento."],[inv,"Abrir o inventário",v>0?"Com advogado, em cartório ou na Justiça.":"Sem bens, pode não ser preciso."]];
+  if(u[4])ev.push([add(d,180),"Multa do ITCMD vai a 20%","Em SP, depois de 60 dias ela já é 10% do imposto."]);
+  ev.push([addM(d,36),"Último prazo comum do seguro de vida","Prescrição típica de 3 anos; confira a apólice."]);
+  ev.sort((a,b)=>a[0]-b[0]);
+  $("tl").innerHTML=ev.map(e=>{const n=Math.round((e[0]-today)/864e5);return `<li class="${n<0?"late":n<=21?"soon":""}"><time>${n===0?"Hoje":dm(e[0])}</time><span>${e[1]}<small>${e[2]}</small></span></li>`}).join("");
+  const x=[];if(st.men)x.push("filhos menores");if(st.tes)x.push("testamento");
+  $("nota").textContent=(x.length?"Com "+x.join(" e ")+", o inventário pode ter etapas a mais. ":"")+"Estimativa sem valor jurídico; regras revisadas em dezembro de 2026.";
+}
+}
+/* a frase da .verse agora é o componente elisio-verso.js (o Elísio puxa a frase) */
+
+/* Rolagem suave igual à da Stoic: Lenis com duration 1.2, easing expo-out, só na roda do mouse; touchpad, toque e Safari usam a rolagem nativa em todas as seções */
+(()=>{const ua=navigator.userAgent;if(/^((?!chrome|android).)*safari/i.test(ua)||matchMedia("(prefers-reduced-motion: reduce)").matches||matchMedia("(pointer: coarse)").matches)return;
+const D=1200,ease=t=>t===1?1:1-Math.pow(2,-10*t);let from=scrollY,to=scrollY,t0=0,run=false;
+const max=()=>document.documentElement.scrollHeight-innerHeight;
+const step=now=>{if(!run)return;const k=Math.min(1,Math.max(0,(performance.now()-t0)/D)),y=from+(to-from)*ease(k);scrollTo(0,y);if(k<1)requestAnimationFrame(step);else run=false};
+const go=y=>{to=Math.max(0,Math.min(max(),y));from=scrollY;t0=performance.now();if(!run){run=true;requestAnimationFrame(step)}};
+let pad=false;addEventListener("wheel",e=>{if(e.ctrlKey||e.defaultPrevented)return;const dy=e.deltaY,dx=e.deltaX;/* Só a roda do mouse (passos de 100 ou 120, ou modo linha) ganha a rolagem suave. Ao primeiro sinal de touchpad, o site fica com a rolagem nativa até recarregar, para o ritmo não mudar de uma seção para outra */if(pad)return;const mouse=e.deltaMode!==0||(dx===0&&Number.isInteger(dy)&&dy!==0&&(dy%100===0||dy%120===0));if(!mouse){pad=true;run=false;return}if(!e.cancelable){run=false;return}let el=e.target;while(el&&el!==document.body){const cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowY)&&cs.overflowX!=="auto"&&cs.overflowX!=="scroll"&&el.scrollHeight>el.clientHeight+1)return;el=el.parentElement}e.preventDefault();const d=.5*(e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY);/* metade da distância da Stoic por giro, a pedido */go((run?to:scrollY)+d)},{passive:false});
+addEventListener("keydown",()=>{run=false;to=scrollY});
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1),el=id?document.getElementById(id):null;if(!el)return;e.preventDefault();go(el.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0));history.replaceState(null,"","#"+id)});
+})();
+(()=>{const h=document.querySelector("header.nav"),b=h&&h.querySelector(".burger");if(b){b.addEventListener("click",()=>{const o=!h.classList.contains("open");h.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Fechar menu":"Abrir menu")});h.querySelectorAll(".links a").forEach(a=>a.addEventListener("click",()=>{h.classList.remove("open");b.setAttribute("aria-expanded","false")}))}
+document.querySelectorAll(".swipebar").forEach(bar=>{const g=bar.previousElementSibling,i=bar.firstElementChild;if(!g)return;const up=()=>{const max=g.scrollWidth-g.clientWidth,w=g.clientWidth/g.scrollWidth;i.style.width=(w*100)+"%";i.style.transform="translateX("+(max>0?g.scrollLeft/max*(1/w-1)*100:0)+"%)"};g.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);up()})})();
+
+(()=>{const fab=document.getElementById("fab");if(!fab||!("IntersectionObserver"in window))return;const hit=new Set();let io;
+const mk=()=>{io&&io.disconnect();hit.clear();fab.classList.remove("covering");const band=innerWidth<=600?96:110,top=Math.max(0,(innerHeight||800)-band);
+io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?hit.add(e.target):hit.delete(e.target));fab.classList.toggle("covering",hit.size>0)},{rootMargin:"-"+top+"px 0px 0px 0px"});
+/* no celular o botão só aparece nos espaços vazios: some sobre qualquer texto, card, cena ou botão */
+const mob=innerWidth<=600;
+document.querySelectorAll(mob?"main h1,main h2,main h3,main h4,main p,main li,main .kicker,main .card,main .btn,main .btn-outline,main .dn,main button,main input,main label,main summary,main .orb,main .tile2,main .tile,main img,main elisio-cena,main elisio-guarda,main elisio-plano,main .verse text,main [data-p=dog],main .hand,main .stats,main .figs,main .vault,main .qrbox,main figure,main table,main #recursos,footer .fend,footer .fart,footer .wrap>div,footer .cred":"main h1,main h2,main h3,main .btn,main button,main input,main .see,main a.more,main .tile2 strong,footer .fend").forEach(el=>{if(!el.closest(".fab")&&(mob||!el.closest(".why")))io.observe(el)})};
+mk();let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(mk,200)})})();
+
+/* Fundo dos cards da semana: como na Stoic, cada card sorteia uma imagem de um conjunto fixo a cada carregamento da página; aqui sem repetir nos dois cards e sem repetir a visita anterior */
+(()=>{const imgs=["agua","estrelas","estrelas2","ceu-1","ceu-2","nevoa","montanha","floresta","mar"];let last=[];try{last=JSON.parse(localStorage.getItem("elisio-fundos")||"[]")}catch(e){}
+/* tira do sorteio as imagens da visita anterior, para os dois cards sempre mudarem ao recarregar */
+const pool=imgs.filter(n=>!last.includes(n)),now=[];
+document.querySelectorAll(".tile2").forEach(c=>{const i=Math.floor(Math.random()*pool.length),n=pool.splice(i,1)[0];now.push(n);const k=["ceu-1","mar","ceu-2","montanha"].includes(n)?[.46,.2,.5]:[.28,.08,.42];c.style.backgroundImage="linear-gradient(180deg,rgba(0,0,0,"+k[0]+"),rgba(0,0,0,"+k[1]+") 40%,rgba(0,0,0,"+k[2]+")),url(img/"+n+".jpg)"});try{localStorage.setItem("elisio-fundos",JSON.stringify(now))}catch(e){}})();
+</script>
+<script>
+{/* Card "Cancela contas em lote": mesma ideia da Animated List da Magic UI (cada conta nova cresce do topo com mola, aqui mais macia (rigidez 120, amortecimento 22), e as de baixo descem deslizando), feita aqui sem React. Pausa fora da tela */
+const ul=document.querySelector(".mini.lote");
+if(ul&&ul.animate){
+const contas=[["Spotify",0],["Nubank",1],["TIM",0],["Unimed",1],["Amazon Prime",0],["Academia",0],["Enel",0],["Sky",0],["Netflix",0],["Vivo",0],["Claro",0],["Bradesco Saúde",1]];
+const st=[["Enviado","wait"],["Aguardando","wait"]];let n=0,vis=false,tm=0,ez="linear(0,0.016,0.171,0.370,0.548,0.687,0.788,0.859,0.908,0.940,0.961,0.975,0.984,0.990,0.994,0.996,0.997,0.998,0.999,0.999,1.000,1.000,1.000,1)";
+try{document.body.animate([{opacity:1},{opacity:1}],{duration:1,easing:ez})}catch(e){ez="cubic-bezier(.16,1,.3,1)"}
+const D=1100,cnt=document.querySelector(".lote-n b");let total=14;
+const pill=(li,i,late)=>{const p=li.querySelector(".pill"),[t,c]=i<2?st[i]:late?["Ação sua","late"]:["Cancelado","ok"];if(p.textContent===t)return;p.animate([{opacity:1},{opacity:0}],{duration:220,easing:"ease-in"}).onfinish=()=>{p.textContent=t;p.className="pill "+c;p.animate([{opacity:0,transform:"scale(.92)"},{opacity:1,transform:"none"}],{duration:420,easing:ez})}};
+const tick=()=>{if(!vis||document.hidden)return;const old=[...ul.children],top=old.map(x=>x.getBoundingClientRect().top);
+const [nome,late]=contas[n++%contas.length];const li=document.createElement("li");li.dataset.late=late;li.innerHTML=nome+' <span class="pill wait">Enviado</span>';ul.prepend(li);
+old.forEach((x,i)=>{const dy=top[i]-x.getBoundingClientRect().top;if(dy)x.animate([{transform:"translateY("+dy+"px)"},{transform:"none"}],{duration:D,easing:ez});if(i<3)pill(x,i+1,x.dataset.late==="1");else x.animate([{opacity:1},{opacity:0}],{duration:400,fill:"forwards"}).onfinish=()=>x.remove()});
+li.animate([{opacity:0,transform:"scale(0)"},{opacity:1,transform:"scale(1)"}],{duration:D,easing:ez});
+if(cnt)cnt.animate([{opacity:1},{opacity:.2}],{duration:200}).onfinish=()=>{cnt.textContent=++total;cnt.nextSibling.textContent=total===1?" empresa avisada":" empresas avisadas";cnt.animate([{opacity:.2},{opacity:1}],{duration:400})}};
+/* começa do zero quando a seção aparece: as primeiras contas entram em sequência, depois uma a cada 3,8 s */
+let feitos=0;const loop=()=>{clearTimeout(tm);if(!vis)return;tick();feitos++;tm=setTimeout(loop,feitos<4?1300:3800)};
+ul.innerHTML="";total=0;if(cnt)cnt.textContent="0";
+if("IntersectionObserver"in window)new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v===vis)return;vis=v;clearTimeout(tm);if(vis)tm=setTimeout(loop,feitos?1200:350)},{threshold:.5}).observe(ul);else{vis=true;loop()}
+}
+}
+</script>
+<script src="elisio-cena.js?v=4" defer></script><script src="elisio-verso.js?v=1" defer></script><script src="elisio-guarda.js?v=1" defer></script><script src="elisio-plano.js?v=1" defer></script>
+<script>
+{/* luz que acompanha o cursor dentro dos cards */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches)document.querySelectorAll(".orb,.feat,.plan").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true}));
+}
+</script>
+<script>/* cabeçalho só no hero: some na primeira rolagem para baixo e só volta no topo */
+(()=>{const h=document.querySelector("header.nav");if(!h)return;const f=()=>h.classList.toggle("hid",scrollY>80);addEventListener("scroll",f,{passive:true});f()})();</script>
+<script>/* flecha balançando para baixo, com mola parecida com a do Motion (Web Animations API: o *{animation:none} de "reduzir movimento" não a desliga; nesse caso o balanço é menor) */
+(()=>{const rm=matchMedia("(prefers-reduced-motion: reduce)").matches,d=rm?3:7;
+document.querySelectorAll(".outline-wrap .dn").forEach((el,i)=>{if(!el.animate)return;
+const a=el.animate([{transform:"translateY(0)",easing:"cubic-bezier(.3,0,.2,1)"},{transform:`translateY(${d}px)`,offset:.35,easing:"cubic-bezier(.34,1.56,.64,1)"},{transform:"translateY(0)",offset:.7},{transform:"translateY(0)"}],{duration:rm?2200:1600,iterations:Infinity,delay:i*200});
+const b=el.parentElement.querySelector("a");b.addEventListener("pointerenter",()=>a.updatePlaybackRate(1.6));b.addEventListener("pointerleave",()=>a.updatePlaybackRate(1))})})();</script>
+<script>/* quando o botão do rodapé aparece, o fixo sai de cena */
+(()=>{const f=document.getElementById("fab"),e=document.querySelector("footer .fend");if(!f||!e)return;const u=()=>f.classList.toggle("atend",e.getBoundingClientRect().top<(innerHeight||800));addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u()})();</script>
+<script>/* mede o passo mais alto (1 a 4) e usa essa altura em todos */
+(()=>{const st=[...document.querySelectorAll(".step:not(.res)")];if(!st.length)return;const box=st[0].parentElement;
+const all=[...box.querySelectorAll(".step")];
+const fit=()=>{box.style.setProperty("--stepH","0px");const cur=all.filter(s=>s.classList.contains("on"));let m=0;
+st.forEach(s=>{all.forEach(x=>x.classList.toggle("on",x===s));s.style.animation="none";m=Math.max(m,s.offsetHeight);s.style.animation=""});
+all.forEach(x=>x.classList.toggle("on",cur.includes(x)));box.style.setProperty("--stepH",m+"px")};
+let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(fit,150)});(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);fit()})();</script>
+<script>/* animações dos cards de busca e do cofre (Web Animations API: rodam mesmo com "reduzir movimento"); começam quando o card aparece e repetem a cada 7 s */
+(()=>{const spring="cubic-bezier(.22,1.3,.36,1)";
+const busca=()=>{const w=document.querySelector(".busca-w");if(!w)return null;const L=w.querySelector(".lupa"),li=[...w.querySelectorAll("li")],n=w.closest("article").querySelector(".bn");
+return{el:w,run(){li.forEach(x=>{const p=x.querySelector(".pill");p.textContent="Na fila";p.className="pill wait"});n.textContent="0";
+L.animate([{opacity:0,transform:"translateY(0)"},{opacity:1,offset:.08}].concat(li.map((x,i)=>({opacity:1,transform:`translateY(${x.offsetTop+x.offsetHeight/2-19}px)`,offset:.1+i*.18})),[{opacity:1,transform:`translateY(${li[3].offsetTop+li[3].offsetHeight/2-19}px)`,offset:.8},{opacity:0,offset:.9},{opacity:0}]),{duration:6200,easing:"ease-in-out",fill:"forwards"});
+li.forEach((x,i)=>setTimeout(()=>{const p=x.querySelector(".pill");p.textContent=p.dataset.ok;p.className="pill ok";p.animate([{transform:"scale(.6)",opacity:0},{transform:"scale(1.1)",opacity:1,offset:.6},{transform:"scale(1)"}],{duration:500,easing:spring});n.textContent=i+1;n.animate([{transform:"scale(.6)"},{transform:"scale(1.15)",offset:.6},{transform:"scale(1)"}],{duration:450})},900+i*1120))}}};
+const cofre=()=>{const u=document.querySelector(".mini.cofre");if(!u)return null;const li=[...u.querySelectorAll("li")],a=u.closest("article"),al=a.querySelector(".alca"),cs=a.querySelector(".cs");
+return{el:u,run(){cs.textContent="Guardando…";al.animate([{transform:"translate(2px,-4px) rotate(22deg)"}],{duration:1,fill:"forwards"});
+li.forEach((x,i)=>x.animate([{opacity:0,transform:"translateY(-14px) scale(.98)",easing:spring},{opacity:1,transform:"none",offset:.12},{opacity:1,transform:"none",offset:.86,easing:"ease-in"},{opacity:0}],{duration:6600-i*700,delay:i*700,fill:"both"}));
+setTimeout(()=>{al.animate([{transform:"translate(2px,-4px) rotate(22deg)"},{transform:"none"}],{duration:500,easing:spring,fill:"forwards"});cs.innerHTML="<b>Cofre protegido</b>";cs.animate([{opacity:0,transform:"translateY(5px)"},{opacity:1,transform:"none"}],{duration:400})},2900)}}};
+[busca(),cofre()].forEach(c=>{if(!c||!c.el.animate)return;let on=false,t=0;const go=()=>{if(!on)return;c.run();t=setTimeout(go,7000)};
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;go()}else if(!v&&on){on=false;clearTimeout(t)}},{threshold:.35}).observe(c.el)})})();</script>
+</body>
+</html>
