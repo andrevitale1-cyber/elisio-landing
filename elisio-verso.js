@@ -17,63 +17,17 @@
       const q = n => this.querySelector(`[data-p="${n}"]`);
       Object.assign(this, {svgEl:this.querySelector("svg"), arc:q("arc"), tp:q("tp"), dog:q("dog"), run:q("run"), sit:q("sit"), leash:q("leash"), frames:[...q("run").children]});
       this.sec = this.closest("section") || this;
-      if (matchMedia("(max-width: 600px)").matches) { this.mobileScene(); return; }
       this.last = null; this.idle = 0; this.mode = "";
       const req = () => { if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = 0; this.up(); }); };
       window.addEventListener("scroll", req, {passive:true}); document.addEventListener("scroll", req, {passive:true, capture:true});
       addEventListener("resize", req); addEventListener("touchmove", req, {passive:true});
       const loop = () => { this.loopId=0; if (!this.vis) return; this.up(); this.loopId=requestAnimationFrame(loop); };
       new IntersectionObserver(es => { this.vis = es[0].isIntersecting; if (this.vis && !this.loopId) this.loopId=requestAnimationFrame(loop); }).observe(this.sec);
-      (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => this.up());
+      this.tp.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href","#elisio-arc");
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {this.textLength=0;this.last=null;req();});
+      addEventListener("resize",()=>{this.textLength=0;this.last=null;req();},{passive:true});
       const t = new URLSearchParams(location.search).get("elisio_p"); if (t !== null) this.fixed = +t;
       this.up();
-    }
-
-    mobileScene() {
-      const svg=this.svgEl, ns="http://www.w3.org/2000/svg";
-      const make=(tag,attrs={})=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e;};
-      svg.setAttribute("viewBox","0 0 720 260");
-      svg.style.width="100%";svg.style.marginLeft="0";svg.style.display="block";
-      svg.setAttribute("role","img");svg.setAttribute("aria-label","Não temas, porque eu sou contigo. Isaías 41:10");svg.removeAttribute("aria-hidden");
-      const scene=make("g"), letters=make("g");
-      svg.replaceChildren(scene);scene.append(letters,this.leash,this.dog);
-      const quote="Não temas, porque eu sou contigo. ", ref="Isaías 41:10";
-      const ctx=document.createElement("canvas").getContext("2d");
-      const font=()=>{if(ctx)ctx.font='500 38px "Host Grotesk", system-ui, sans-serif';};
-      let total=0, lastX=null, idleTimer=0, raf=0, lastFrame=-1;
-      const y=x=>150+23*Math.sin(x/150-.65);
-      const renderLetters=()=>{
-        letters.replaceChildren();font();let x=0;
-        for(const [str,isRef] of [[quote,false],[ref,true]])for(const char of str){
-          const w=ctx?ctx.measureText(char).width:19;
-          if(char!==" "){const g=make("text",{x:x,y:y(x),transform:"rotate("+ (Math.atan(23/150*Math.cos(x/150-.65))*180/Math.PI).toFixed(2)+" "+x+" "+y(x)+")","font-size":38});if(isRef)g.setAttribute("class","ref");g.textContent=char;letters.appendChild(g);}
-          x+=w;
-        }
-        total=x;const end=x+10, dogX=x+88, footY=y(dogX);
-        this.dog.setAttribute("transform","translate("+dogX+" "+footY+") scale(.6) translate(-100 -172)");
-        this.leash.setAttribute("d","M"+end+" "+(y(end)-12)+" Q"+(end+34)+" "+(y(end)+2)+" "+(dogX+10)+" "+(footY-44));
-      };
-      const sit=()=>{this.run.style.display="none";this.sit.style.display="";lastFrame=-1;};
-      const update=()=>{
-        raf=0;const r=this.sec.getBoundingClientRect(),vh=window.visualViewport?.height||innerHeight||800;
-        const p=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));
-        const start=-Math.max(40,total-450), end=750;
-        const x=start+(end-start)*p;
-        scene.setAttribute("transform","translate("+x.toFixed(2)+" 0)");
-        if(lastX!==null&&Math.abs(x-lastX)>.15&&p>0&&p<1){
-          const frame=((Math.floor(x/25)%this.frames.length)+this.frames.length)%this.frames.length;
-          if(frame!==lastFrame){this.frames.forEach((g,i)=>g.style.display=i===frame?"":"none");lastFrame=frame;}
-          this.run.style.display="";this.sit.style.display="none";
-          clearTimeout(idleTimer);idleTimer=setTimeout(sit,170);
-        }else if(lastX===null||p===0||p===1)sit();
-        lastX=x;
-      };
-      const req=()=>{if(!raf)raf=requestAnimationFrame(update);};
-      renderLetters();sit();update();
-      window.addEventListener("scroll",req,{passive:true});window.addEventListener("resize",req,{passive:true});
-      document.addEventListener("scroll",req,{passive:true,capture:true});
-      if(window.visualViewport){visualViewport.addEventListener("scroll",req,{passive:true});visualViewport.addEventListener("resize",req,{passive:true});}
-      if(document.fonts)document.fonts.ready.then(()=>{renderLetters();req();});
     }
     pre() {   // a curva ganhou um trecho antes do começo (fora da tela), para o startOffset nunca ficar negativo (o Safari do iPhone se perde com valor negativo)
       if (this._pre === undefined) { const q = document.createElementNS("http://www.w3.org/2000/svg", "path"); q.setAttribute("d", "M-1500 200S-340 140 -60 250"); this.svgEl.appendChild(q); this._pre = q.getTotalLength(); q.remove(); }
@@ -81,7 +35,7 @@
     }
     pt(d) {
       d += this.pre();   // ponto e ângulo na curva (estende em linha reta depois do fim)
-      const L = this.arc.getTotalLength(), a = this.arc.getPointAtLength(Math.min(L, Math.max(0, d - 2))), b = this.arc.getPointAtLength(Math.min(L, Math.max(0, d + 2)));
+      const L = this.arcLength || (this.arcLength=this.arc.getTotalLength()), a = this.arc.getPointAtLength(Math.min(L, Math.max(0, d - 2))), b = this.arc.getPointAtLength(Math.min(L, Math.max(0, d + 2)));
       let ang = Math.atan2(b.y - a.y, b.x - a.x); const p = this.arc.getPointAtLength(Math.min(L, Math.max(0, d)));
       if (d > L) return {x: p.x + Math.cos(ang)*(d-L), y: p.y + Math.sin(ang)*(d-L), a: ang};
       return {x: p.x, y: p.y, a: ang};
@@ -91,7 +45,7 @@
       let p;
       if (this.fixed !== undefined) p = this.fixed;
       else { const r = this.sec.getBoundingClientRect(), vh = innerHeight || document.documentElement.clientHeight; p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))); }
-      const br0=this.svgEl.getBoundingClientRect(); if (!br0.width) return; const measured=this.tp.getComputedTextLength(); const T=measured>0?measured:(this.lastTextLength||680); if(measured>0)this.lastTextLength=measured;
+      const T = this.textLength || (this.textLength=this.tp.getComputedTextLength()); if(!T || !Number.isFinite(T))return;
       // p=0: frase já quase toda na tela e o Elísio sentado no fim dela; rolando, ele corre e leva a frase para fora pela direita
       const br = this.svgEl.getBoundingClientRect(), vw = innerWidth || document.documentElement.clientWidth, k = 1440 / (br.width || 1440);
       const visL = Math.max(0, -br.left * k), visR = Math.min(1440, (vw - br.left) * k);
@@ -99,12 +53,13 @@
       const mob = vw <= 600, s0 = Math.min(visL + 90, visR - T - 150) - (mob ? .3 : .2) * T;
       // a frase inteira e o Elísio saem pela borda direita antes de a seção sair da tela
       const start = s0 + (visR - s0 + 300) * bz(Math.min(1, Math.max(0, mob ? (p - .08) / .84 : (p - .3) / .42)))   // no celular o trajeto se espalha pela passagem inteira da seção: metade da velocidade por pixel rolado;
-      const offset=(start + this.pre()).toFixed(1); this.tp.setAttribute("startOffset", offset); if (mob) { this.tp.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href","#elisio-arc"); }
+      const offset=(start + this.pre()).toFixed(1); if(this.tp.getAttribute("startOffset")!==offset)this.tp.setAttribute("startOffset",offset);
       const end = start + T + 10, dd = end + 62;
       const P = this.pt(dd), deg = P.a * 180 / Math.PI;
       // movendo ou parado?
       if (this.last !== null && Math.abs(start - this.last) > .3) this.idle = now; this.last = start;
       const moving = now - this.idle < 220 && this.fixed === undefined || (this.fixed !== undefined && p > .3);
+      const state=start.toFixed(2)+":"+moving; if(this.lastState===state)return;this.lastState=state;
       if (moving) {
         const k = ((Math.floor(start / 26) % 4) + 4) % 4;   // nunca negativo: com índice negativo nenhum quadro aparecia e o Elísio sumia
         this.frames.forEach((g, i) => g.style.display = i === k ? "" : "none");
