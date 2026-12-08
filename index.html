@@ -696,7 +696,7 @@ footer .fend::after{content:"\203A";font-size:22px;margin-left:10px}
       </div>
       <ol class="tl" id="tl"></ol>
       <p class="note" id="nota"></p>
-      <a class="btn full" href="#preco">Receber o plano completo por R$&nbsp;97</a>
+      <a class="btn full" id="paraApp" href="https://app.elisioapp.com.br/diagnostico">Salvar meu plano no app</a>
       <button class="again" type="button" id="again">Refazer o diagnóstico</button>
     </div>
   </div>
@@ -758,7 +758,7 @@ footer .fend::after{content:"\203A";font-size:22px;margin-left:10px}
       <ul>
         <li>Linha do tempo de prazos</li><li>Checklist de descoberta</li><li>Simulador do ITCMD</li><li>Cofre de documentos</li><li>Guias de legado digital</li><li>Cancelamento em lote</li><li>Rastreio e reenvio</li><li>Relatório final em PDF</li>
       </ul>
-      <a class="btn full" href="mailto:contato@elisio.example?subject=Quero%20o%20plano%20de%20R%2497">Pagar R$&nbsp;97 uma vez</a>
+      <a class="btn full" href="https://app.elisioapp.com.br/diagnostico">Começar no app</a>
     </div>
     <div class="card plan law">
       <div class="k muted">Para escritórios de advocacia</div>
@@ -838,6 +838,8 @@ const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.
 io.observe(diag);io.observe(document.querySelector(".close"));
 /* o botão fixo só aparece quando "Como o Elísio ajuda a família" está enquadrada na tela (topo da seção no topo da janela) */
 const why=$("proposta");let reach=false;const fabUp=()=>{const r=why&&why.getBoundingClientRect().top<=80;if(r!==reach){reach=r;fab.classList.toggle("show",reach&&vis.size===0)}};addEventListener("scroll",fabUp,{passive:true});fabUp();
+// Leva o diagnóstico feito aqui para o app, já preenchido.
+document.addEventListener("click",e=>{const a=e.target.closest("#paraApp");if(!a)return;const q=new URLSearchParams({uf:st.uf,dt:st.dt||"",val:String(num()),imo:st.imo?"1":"0",vei:st.vei?"1":"0",men:st.men?"1":"0",tes:st.tes?"1":"0"});a.href="https://app.elisioapp.com.br/diagnostico?"+q;});
 function render(){
   const u=UF.find(x=>x[0]===st.uf)||UF[0];
   const p=(st.dt||"").split("-").map(Number);
