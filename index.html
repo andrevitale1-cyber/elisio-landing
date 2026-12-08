@@ -539,49 +539,15 @@ footer .fend::after{content:"\203A";font-size:22px;margin-left:10px}
 .cofre-n .cs b{color:var(--ink)}
 </style>
 
+
+
+
 <style>
-/* Esteiras horizontais dos exemplos de recursos */
 #recursos .feat{min-width:0}
-#recursos .elisio-belt{width:100%;min-width:0;height:196px;display:flex;align-items:center;overflow:hidden;align-self:stretch;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
-#recursos .elisio-belt-track{display:flex;width:max-content;flex:none;animation:elisio-belt-scroll 24s linear infinite;will-change:transform;animation-play-state:running}
-#recursos .elisio-belt .mini{display:flex;flex:none;align-items:stretch;gap:12px;width:max-content;height:auto;overflow:visible;margin:0;padding:0 12px 0 0}
-#recursos .elisio-belt .mini li{width:172px;min-height:118px;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:14px 10px;border:0;border-radius:18px;background:var(--soft);margin:0;opacity:1;font-weight:600}
-#recursos .elisio-belt .mini .pill{white-space:nowrap}
-#recursos .elisio-belt .mini .dn2{flex:none}
-#recursos .elisio-belt .mini .fi{width:23px;height:23px}
-#recursos .cofre-n .alca{transform:none}
-@media(hover:hover) and (pointer:fine){#recursos .elisio-belt:hover .elisio-belt-track,#recursos .elisio-belt:focus-within .elisio-belt-track{animation-play-state:paused}}
-@keyframes elisio-belt-scroll{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){#recursos .elisio-belt{overflow-x:auto;mask-image:none}#recursos .elisio-belt-track{animation:none}#recursos .elisio-belt .mini[aria-hidden=true]{display:none}}
-</style>
-<style>
-@media(max-width:600px){
- .fab{visibility:hidden;pointer-events:none;opacity:0;transform:translate3d(-50%,140%,0);transition:opacity .18s ease,transform .25s ease;touch-action:manipulation}
- .fab.show:not(.atend){visibility:visible;pointer-events:auto;opacity:1;transform:translate3d(-50%,0,0)}
- .fab.atend{visibility:hidden;pointer-events:none;opacity:0}
- #diagnostico{scroll-margin-top:16px}
- #recursos .elisio-belt-track{animation-play-state:running;flex-shrink:0}
-}
-@media(prefers-reduced-motion:no-preference){
- #recursos .elisio-belt-track{animation:elisio-belt-scroll 24s linear infinite}
-}
-</style>
-<style>
-/* Motion is driven by Web Animations API, not CSS keyframes or touch hover. */
-#recursos .elisio-belt{position:relative;isolation:isolate;mask-image:none;-webkit-mask-image:none;overflow:hidden}
-#recursos .elisio-belt-track{animation:none!important;display:flex;flex:0 0 auto;width:max-content;transform:translate3d(0,0,0);will-change:transform}
-#recursos .elisio-belt .mini{flex:0 0 auto;width:max-content;box-sizing:border-box}
-#recursos .elisio-belt .mini[aria-hidden="true"]{display:flex}
-#recursos .elisio-belt.is-manual{overflow-x:auto;scrollbar-width:thin}
-#recursos .elisio-belt.is-manual .mini[aria-hidden="true"]{display:none}
-#recursos .belt-control{align-self:center;border:0;background:transparent;color:var(--muted);padding:5px 10px;font:500 12px "Host Grotesk",sans-serif;cursor:pointer;min-height:30px;touch-action:manipulation}
-#recursos .belt-control:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
-@media(max-width:600px){
- #fab{display:none!important;visibility:hidden!important;pointer-events:none!important}
- #recursos .elisio-belt{height:196px}
- #recursos .elisio-belt-track{animation:none!important}
- .verse elisio-verso .vd{width:100%!important;margin-left:0!important}
-}
+#recursos .mascot-scene{width:100%;height:196px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#recursos .feature-mascot{display:block;width:100%;max-width:300px;height:auto;max-height:196px;overflow:visible}
+#recursos .mascot-caption{font-size:14px;color:var(--muted);min-height:24px}
+@media(max-width:600px){#fab{display:none!important;visibility:hidden!important;pointer-events:none!important}#diagnostico{scroll-margin-top:16px}}
 </style>
 </head>
 <body>
@@ -745,8 +711,8 @@ footer .fend::after{content:"\203A";font-size:22px;margin-left:10px}
       <svg class="draw" viewBox="0 0 64 56" aria-hidden="true"><path d="M26 40a14 14 0 1 1 10-4l14 14"/><path d="M20 26h12M26 20v12"/></svg>
       <h3>Acha bens e seguros</h3>
       <p>Guia passo a passo pelas consultas oficiais: Banco Central, CNseg, CENSEC e INSS. O que aparecer vai para a lista do inventário.</p>
-      <div class="elisio-belt" tabindex="0" aria-label="Esteira de exemplos"><div class="elisio-belt-track"><ul class="mini busca" aria-label="Exemplo de consultas oficiais"><li>Banco Central <span class="pill ok">Valores achados</span></li><li>CNseg <span class="pill ok">Seguro achado</span></li><li>CENSEC <span class="pill ok">Sem testamento</span></li><li>INSS <span class="pill ok">Pensão possível</span></li></ul><ul aria-hidden="true" class="mini busca"><li>Banco Central <span class="pill ok">Valores achados</span></li><li>CNseg <span class="pill ok">Seguro achado</span></li><li>CENSEC <span class="pill ok">Sem testamento</span></li><li>INSS <span class="pill ok">Pensão possível</span></li></ul></div></div>
-      <p class="lote-n"><i aria-hidden="true"></i><span><b class="bn">4</b> de 4 consultas feitas</span></p>
+      <div class="mascot-scene"><svg class="feature-mascot" viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elísio examina documentos com uma lupa e encontra uma informação"><ellipse cx="150" cy="174" rx="124" ry="3" fill="#eee9e4"/><g transform="translate(167 70)"><rect x="0" y="0" width="45" height="57" rx="7" fill="#fff" stroke="#2a2523" stroke-width="2"/><path d="M10 15h24M10 24h20M10 33h24M10 42h14" stroke="#b8b5b1" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(220 70)"><rect x="0" y="0" width="45" height="57" rx="7" fill="#fff" stroke="#2a2523" stroke-width="2"/><path d="M10 15h24M10 24h20M10 33h24M10 42h14" stroke="#b8b5b1" stroke-width="2.4" stroke-linecap="round"/></g><g data-p="sitter" transform="translate(1 20) scale(.76)"><ellipse data-p="sshadow" cx="104" cy="188" rx="64" ry="5" fill="#e8ddd2"/> <g data-p="stail"><animateTransform attributeName="transform" type="rotate" values="0 64 172;10 64 172;0 64 172;-7 64 172;0 64 172" dur="2.4s" repeatCount="indefinite"/><path d="M64 172 C40 172 28 150 36 128 C38 122 44 120 48 124" stroke="#2a2523" stroke-width="15" fill="none" stroke-linecap="round"/></g> <path d="M98 96 C76 124 58 154 60 178 C61 186 66 188 74 188 L146 188 C152 188 156 184 152 176 C150 150 150 124 142 100 Z" fill="#2a2523"/> <circle cx="70" cy="183" r="9" fill="#2a2523"/><ellipse cx="152" cy="181" rx="12" ry="8" fill="#2a2523"/> <path d="M88 160 C96 142 124 140 128 160 C131 174 122 184 108 186" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/> <path d="M140 132 L140 178" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/> <g transform="translate(120 100)"><g data-p="shead"><animateTransform attributeName="transform" type="rotate" values="0;0;9;9;0;0" keyTimes="0;.16;.33;.65;.82;1" dur="6s" repeatCount="indefinite"/><path d="M-24 2 C-8 8 10 8 24 2" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><circle cx="24" cy="4" r="3.2" fill="none" stroke="#fff" stroke-width="2.4"/><g transform="rotate(0)"> <path d="M-36 -62 C-44 -58 -46 -50 -42 -44 C-36 -48 -32 -54 -30 -60 Z" fill="#2a2523"/> <circle cx="-6" cy="-40" r="34" fill="#2a2523"/> <ellipse cx="38" cy="-32" rx="28" ry="23" fill="#2a2523"/> <path d="M-4 -74 C-6 -84 4 -90 14 -86 C6 -84 2 -80 2 -72 Z" fill="#2a2523"/> <g  transform="rotate(0 -10 -62)"> <path d="M-12 -68 C-38 -62 -52 -30 -48 -6 C-46 10 -30 16 -20 8 C-10 0 -4 -30 -6 -60 Z" fill="#2a2523"/> <path d="M-6 -56 C-4 -30 -8 -6 -18 4 C-26 10 -36 9 -42 2" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/> </g> <g data-p="e-open" opacity="1"><path d="M13 -48 L17 -39 M25 -50 L29 -41" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.8"/></g><g data-p="e-happy" opacity="0"><path d="M11 -40 Q15 -46 19 -40 M23 -42 Q27 -48 31 -42" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/></g><g data-p="e-closed" opacity="0"><path d="M11 -43 Q15 -38 19 -43 M23 -45 Q27 -40 31 -45" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/></g> </g><path data-p="smile" opacity="0" d="M36 -20 Q42 -15 48 -20" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g></g></g><g transform="translate(176 90)"><animateTransform attributeName="transform" type="translate" values="176 90;176 90;229 90;229 90;176 90" keyTimes="0;.15;.48;.82;1" dur="6s" repeatCount="indefinite"/><circle cx="0" cy="0" r="23" fill="#fff" fill-opacity=".82" stroke="#2a2523" stroke-width="5"/><path d="M16 16l19 19" stroke="#2a2523" stroke-width="7" stroke-linecap="round"/><path d="M-9 -1l6 6 11-12" stroke="#c0694f" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.46;.56;.85;1" dur="6s" repeatCount="indefinite"/></path></g><g transform="translate(255 53)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.48;.6;.85;1" dur="6s" repeatCount="indefinite"/><circle r="12" fill="#c0694f"/><path d="M-5 0l3 4 7-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+      <p class="mascot-caption">Consultas orientadas, passo a passo</p>
     </article>
     <article class="card feat">
       <svg class="draw" viewBox="0 0 64 56" aria-hidden="true"><path d="M8 14h48v32H8zM8 14l24 18 24-18"/></svg>
@@ -759,8 +725,8 @@ footer .fend::after{content:"\203A";font-size:22px;margin-left:10px}
       <svg class="draw" viewBox="0 0 64 56" aria-hidden="true"><path d="M14 8h28l10 10v32H14zM42 8v10h10M22 30h22M22 38h16"/></svg>
       <h3>Guarda os documentos</h3>
       <p>Certidões e comprovantes num cofre criptografado no Brasil, com aviso de validade e acesso só para quem você convidar.</p>
-      <div class="elisio-belt" tabindex="0" aria-label="Esteira de exemplos"><div class="elisio-belt-track"><ul class="mini cofre" aria-label="Exemplo de documentos guardados"><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg><span class="dn2">Certidão de óbito<small>PDF · 1 arquivo</small></span><span class="pill ok">Salvo</span></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg><span class="dn2">Documentos dos herdeiros<small>PDF · 4 arquivos</small></span><span class="pill ok">Salvo</span></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg><span class="dn2">Comprovantes<small>PDF · 2 arquivos</small></span><span class="pill ok">Salvo</span></li></ul><ul aria-hidden="true" class="mini cofre"><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg><span class="dn2">Certidão de óbito<small>PDF · 1 arquivo</small></span><span class="pill ok">Salvo</span></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg><span class="dn2">Documentos dos herdeiros<small>PDF · 4 arquivos</small></span><span class="pill ok">Salvo</span></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/></svg><span class="dn2">Comprovantes<small>PDF · 2 arquivos</small></span><span class="pill ok">Salvo</span></li></ul></div></div>
-      <p class="lote-n cofre-n"><svg class="cad" viewBox="0 0 24 26" aria-hidden="true"><path class="alca" d="M6 12V7a6 6 0 0 1 12 0v5" fill="none" stroke="currentColor" stroke-width="3"/><rect x="3" y="11" width="18" height="14" rx="4" fill="currentColor"/><circle cx="12" cy="17" r="2" fill="#fff"/></svg><span class="cs"><b>Cofre protegido</b></span></p>
+      <div class="mascot-scene"><svg class="feature-mascot" viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elísio entrega um documento ao cofre e o cadeado se fecha"><ellipse cx="150" cy="174" rx="124" ry="3" fill="#eee9e4"/><rect x="185" y="77" width="97" height="83" rx="12" fill="#e9e8e6" stroke="#2a2523" stroke-width="2.7"/><rect x="193" y="85" width="81" height="67" rx="8" fill="#fff" stroke="#2a2523" stroke-width="2"/><path d="M204 95h27" stroke="#aaa" stroke-width="3" stroke-linecap="round"/><g data-p="sitter" transform="translate(1 20) scale(.76)"><ellipse data-p="sshadow" cx="104" cy="188" rx="64" ry="5" fill="#e8ddd2"/> <g data-p="stail"><animateTransform attributeName="transform" type="rotate" values="0 64 172;10 64 172;0 64 172;-7 64 172;0 64 172" dur="2.4s" repeatCount="indefinite"/><path d="M64 172 C40 172 28 150 36 128 C38 122 44 120 48 124" stroke="#2a2523" stroke-width="15" fill="none" stroke-linecap="round"/></g> <path d="M98 96 C76 124 58 154 60 178 C61 186 66 188 74 188 L146 188 C152 188 156 184 152 176 C150 150 150 124 142 100 Z" fill="#2a2523"/> <circle cx="70" cy="183" r="9" fill="#2a2523"/><ellipse cx="152" cy="181" rx="12" ry="8" fill="#2a2523"/> <path d="M88 160 C96 142 124 140 128 160 C131 174 122 184 108 186" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/> <path d="M140 132 L140 178" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/> <g transform="translate(120 100)"><g data-p="shead"><animateTransform attributeName="transform" type="rotate" values="0;0;9;9;0;0" keyTimes="0;.16;.33;.65;.82;1" dur="6s" repeatCount="indefinite"/><path d="M-24 2 C-8 8 10 8 24 2" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><circle cx="24" cy="4" r="3.2" fill="none" stroke="#fff" stroke-width="2.4"/><g transform="rotate(0)"> <path d="M-36 -62 C-44 -58 -46 -50 -42 -44 C-36 -48 -32 -54 -30 -60 Z" fill="#2a2523"/> <circle cx="-6" cy="-40" r="34" fill="#2a2523"/> <ellipse cx="38" cy="-32" rx="28" ry="23" fill="#2a2523"/> <path d="M-4 -74 C-6 -84 4 -90 14 -86 C6 -84 2 -80 2 -72 Z" fill="#2a2523"/> <g  transform="rotate(0 -10 -62)"> <path d="M-12 -68 C-38 -62 -52 -30 -48 -6 C-46 10 -30 16 -20 8 C-10 0 -4 -30 -6 -60 Z" fill="#2a2523"/> <path d="M-6 -56 C-4 -30 -8 -6 -18 4 C-26 10 -36 9 -42 2" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/> </g> <g data-p="e-open" opacity="1"><path d="M13 -48 L17 -39 M25 -50 L29 -41" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.8"/></g><g data-p="e-happy" opacity="0"><path d="M11 -40 Q15 -46 19 -40 M23 -42 Q27 -48 31 -42" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/></g><g data-p="e-closed" opacity="0"><path d="M11 -43 Q15 -38 19 -43 M23 -45 Q27 -40 31 -45" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/></g> </g><path data-p="smile" opacity="0" d="M36 -20 Q42 -15 48 -20" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g></g></g><g transform="translate(146 99)"><animateTransform attributeName="transform" type="translate" values="146 99;146 99;212 92;212 92;146 99" keyTimes="0;.18;.47;.85;1" dur="6s" repeatCount="indefinite"/><g><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.43;.53;.89;1" dur="6s" repeatCount="indefinite"/><rect width="34" height="43" rx="5" fill="#fff" stroke="#2a2523" stroke-width="2"/><path d="M7 11h20M7 19h16M7 27h20" stroke="#b8b5b1" stroke-width="2" stroke-linecap="round"/></g></g><g transform="translate(239 124)"><g transform="translate(0 -8) rotate(22 13 0)"><animateTransform attributeName="transform" type="rotate" values="22 13 0;22 13 0;0 13 0;0 13 0;22 13 0" keyTimes="0;.45;.6;.87;1" dur="6s" repeatCount="indefinite"/><path d="M-11 1v-12a11 11 0 0 1 22 0V1" fill="none" stroke="#2a2523" stroke-width="4.5" stroke-linecap="round"/></g><rect x="-17" y="-3" width="34" height="27" rx="6" fill="#2a2523"/><circle cy="8" r="3" fill="#fff"/><path d="M0 9v6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g><g transform="translate(166 52)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.57;.67;.86;1" dur="6s" repeatCount="indefinite"/><path d="M0 10C-18-2-12-17 0-9C12-17 18-2 0 10Z" fill="#c0694f"/></g></svg></div>
+      <p class="mascot-caption">Documentos reunidos em um só lugar</p>
     </article>
   </div>
   <div class="swipebar" aria-hidden="true"><i></i></div>
@@ -941,7 +907,7 @@ if("IntersectionObserver"in window)new IntersectionObserver(es=>{const v=es[es.l
 }
 }
 </script>
-<script src="elisio-cena.js?v=4" defer></script><script src="elisio-verso.js?v=3" defer></script><script src="elisio-guarda.js?v=1" defer></script><script src="elisio-plano.js?v=1" defer></script>
+<script src="elisio-cena.js?v=4" defer></script><script src="elisio-verso.js?v=4" defer></script><script src="elisio-guarda.js?v=1" defer></script><script src="elisio-plano.js?v=1" defer></script>
 <script>
 {/* luz que acompanha o cursor dentro dos cards */
 if(matchMedia("(hover:hover) and (pointer:fine)").matches)document.querySelectorAll(".orb,.feat,.plan").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true}));
@@ -969,33 +935,9 @@ let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(fit,150)});(do
 document.addEventListener("click",e=>{const a=e.target.closest('a[href="#diagnostico"]');if(!a)return;const target=document.getElementById("diagnostico");if(!target)return;e.preventDefault();const h=document.querySelector("header.nav");if(h){h.classList.remove("open");const b=h.querySelector(".burger");if(b)b.setAttribute("aria-expanded","false")}const fab=document.getElementById("fab");if(fab)fab.classList.remove("show","covering");history.replaceState(null,"","#diagnostico");requestAnimationFrame(()=>target.scrollIntoView({block:"start",behavior:"auto"}));});
 })();
 </script>
+
 <script>
-(()=>{const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-const fine=matchMedia("(hover:hover) and (pointer:fine)");
-for(const belt of document.querySelectorAll("#recursos .elisio-belt")){
- const track=belt.querySelector(".elisio-belt-track"),first=track.firstElementChild;
- if(!first)continue;
- const button=document.createElement("button");button.type="button";button.className="belt-control";belt.after(button);
- let enabled=!reduced.matches,visible=true,hover=false,anim=null,raf=0,distance=0,pos=0,last=0;
- const active=()=>enabled&&visible&&!document.hidden&&!hover&&distance>0;
- const frame=t=>{raf=0;if(!active())return;const dt=last?Math.min(50,t-last):0;last=t;pos=(pos+dt*.035)%distance;track.style.transform="translate3d("+(-pos)+"px,0,0)";raf=requestAnimationFrame(frame);};
- const sync=()=>{button.textContent=enabled?"Pausar animação":"Reproduzir animação";button.setAttribute("aria-pressed",String(!enabled));
- belt.classList.toggle("is-manual",!enabled&&reduced.matches);
- if(anim){if(active())anim.play();else anim.pause();}
- else if(active()&&!raf){last=0;raf=requestAnimationFrame(frame);}else if(!active()&&raf){cancelAnimationFrame(raf);raf=0;last=0;}};
- const measure=()=>{const d=first.getBoundingClientRect().width;if(!d)return;if(Math.abs(d-distance)<.5&&distance>0){sync();return;}distance=d;
- if(anim){anim.cancel();anim=null;}if(raf){cancelAnimationFrame(raf);raf=0;}pos=0;track.style.transform="translate3d(0,0,0)";
- if(typeof track.animate==="function"){try{anim=track.animate([{transform:"translate3d(0,0,0)"},{transform:"translate3d("+(-distance)+"px,0,0)"}],{duration:distance/35*1000,iterations:Infinity,easing:"linear",fill:"both"});anim.pause();}catch(e){anim=null;}}
- sync();};
- button.addEventListener("click",()=>{enabled=!enabled;if(enabled){belt.scrollLeft=0;belt.classList.remove("is-manual");}sync();measure();});
- if(fine.matches){belt.addEventListener("mouseenter",()=>{hover=true;sync();});belt.addEventListener("mouseleave",()=>{hover=false;sync();});}
- if("IntersectionObserver"in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;sync();},{threshold:0}).observe(belt);
- document.addEventListener("visibilitychange",sync);window.addEventListener("resize",measure,{passive:true});
- const preference=()=>{enabled=!reduced.matches;if(!enabled){if(anim)anim.currentTime=0;pos=0;track.style.transform="translate3d(0,0,0)";}sync();};
- if(reduced.addEventListener)reduced.addEventListener("change",preference);else if(reduced.addListener)reduced.addListener(preference);
- sync();requestAnimationFrame(measure);if(document.fonts)document.fonts.ready.then(measure);
-}
-})();
+(()=>{const mq=matchMedia("(prefers-reduced-motion: reduce)");const svgs=[...document.querySelectorAll("#recursos .feature-mascot")];const sync=()=>svgs.forEach(svg=>{if(typeof svg.pauseAnimations!=="function")return;if(mq.matches){svg.setCurrentTime(3.8);svg.pauseAnimations();}else svg.unpauseAnimations();});sync();if(mq.addEventListener)mq.addEventListener("change",sync);else if(mq.addListener)mq.addListener(sync);})();
 </script>
 </body>
 </html>
