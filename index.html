@@ -566,27 +566,42 @@ footer .fend::after{content:"\203A";font-size:22px;margin-left:10px}
 #recursos .feature-mascot{display:block;width:100%;max-width:300px;height:auto;max-height:196px;overflow:visible}
 #recursos .mascot-caption{font-size:14px;color:var(--muted);min-height:24px}
 @media(max-width:600px){#fab{display:none!important;visibility:hidden!important;pointer-events:none!important}#diagnostico{scroll-margin-top:16px}}
-#email .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
-#email h2{font-size:40px;line-height:1.2;font-weight:700;margin-bottom:20px}
-#email .txt>p{font-size:19px;color:var(--muted);max-width:40ch}
-#email .txt>p b{color:var(--ink);font-weight:600}
-#email .provs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px;padding:0;list-style:none}
-#email .provs li{font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
-#email .btn{margin-top:8px}
-#email .obs{font-size:15px;margin-top:14px}
-.chat{padding:24px;display:flex;flex-direction:column;gap:10px;width:min(440px,100%);justify-self:center}
+#email .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"eh chat" "rest chat";column-gap:72px;row-gap:28px;align-items:start}
+#email .eh{grid-area:eh}#email .chat{grid-area:chat;align-self:center}#email .rest{grid-area:rest}
+#email h2{font-size:40px;line-height:1.2;font-weight:700;margin-bottom:0}
+#email .como{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}
+#email .passos{list-style:none;margin:0 0 28px;padding:0}
+#email .passos li{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:14px;padding:14px 0;border-top:1px solid #dcdcdc}
+#email .passos li:last-child{border-bottom:1px solid #dcdcdc}
+#email .passos .n{width:32px;height:32px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--ink);display:grid;place-items:center;font-size:15px;font-weight:700}
+#email .passos li:first-child .n{background:var(--ink);color:var(--card);box-shadow:none}
+#email .passos b{display:block;font-weight:600}
+#email .passos p{margin:2px 0 0;font-size:15px;color:var(--muted)}
+#email .passos p b{display:inline;color:var(--ink)}
+.chat{padding:24px;display:flex;flex-direction:column;gap:10px;width:min(460px,100%);justify-self:center}
 .chat .who{font-size:13px;font-weight:600;color:var(--muted)}
+.chat .cabeca{display:block;width:44px;height:40px}
 .chat .b{margin:0;padding:12px 16px;border-radius:20px 20px 20px 6px;background:var(--soft);font-size:16px;max-width:90%}
 .chat .b.me{align-self:flex-end;background:var(--ink);color:var(--card);border-radius:20px 20px 6px 20px}
-.chat .ops{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.chat .ops span{font-size:13px;font-weight:600;padding:7px 12px;border-radius:99px;box-shadow:0 0 0 1.5px var(--line)}
+.chat .ops{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.chat .ops button{min-height:40px;padding:0 14px 0 10px;display:inline-flex;align-items:center;gap:7px;border-radius:99px;border:0;cursor:pointer;font:600 13px "Host Grotesk",sans-serif;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);transition:background-color .15s,color .15s}
+.chat .ops button:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.chat .ops button[aria-pressed=true]{background:var(--ink);color:var(--card);box-shadow:none}
+.chat .ops svg{width:18px;height:18px;flex:none}
+.chat .ops .mono{min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:99px;display:inline-grid;place-items:center;font-size:9px;font-weight:700;background:var(--ink);color:var(--card)}
+.chat .ops button[aria-pressed=true] .mono{background:var(--card);color:var(--ink)}
+.chat .res{max-width:100%;padding:14px 16px 6px;font-size:15px}
+.chat .res p{margin:0 0 4px;font-size:16px}
+.chat .res ul{list-style:none;margin:0;padding:0}
+.chat .res li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #e0e0e0}
+.chat .res .pill.wait{background:var(--card)}
 .plan .preco{display:grid;gap:2px;margin:10px 0 4px}
 .plan .preco .rot{font-size:15px;color:var(--muted)}
 .plan .preco .amt{margin:0;display:flex;align-items:baseline;gap:10px}
 .plan .preco .amt small{font-size:20px;font-weight:500;letter-spacing:0;color:var(--muted)}
 .plan .preco .tot{font-size:17px;font-weight:600}
-@media(max-width:960px){#email .wrap{grid-template-columns:minmax(0,1fr);gap:40px}}
-@media(max-width:600px){#email h2{font-size:30px}#email .txt>p{font-size:17px;max-width:none}}
+@media(max-width:960px){#email .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"eh" "chat" "rest";row-gap:28px}#email .chat{justify-self:stretch;width:100%}}
+@media(max-width:600px){#email h2{font-size:30px}#email .chat{padding:20px}#email .rest .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -773,23 +788,26 @@ footer .fend::after{content:"\203A";font-size:22px;margin-left:10px}
 </div></section>
 
 <section class="g" id="email"><div class="wrap">
-  <div class="txt">
+  <div class="eh">
     <p class="kicker">E-mail de quem faleceu</p>
     <h2>Sem a senha do e-mail? Existe um caminho oficial.</h2>
-    <p>Nenhuma empresa devolve a senha de quem faleceu, nem para a família. Mas cada provedor tem um caminho para encerrar a conta, pedir o que estava nela ou parar cobranças. O Elísio pergunta qual era o e-mail e mostra o de vocês, um passo de cada vez, com os documentos que a empresa pede e o aviso de quando é hora de um advogado.</p>
-    <ul class="provs" aria-label="Provedores com roteiro no Elísio"><li>Gmail e conta Google</li><li>iCloud e conta Apple</li><li>Hotmail e Outlook.com</li><li>Yahoo</li><li>UOL</li><li>BOL</li><li>Terra</li><li>E-mail do trabalho</li></ul>
-    <p>O roteiro é gratuito. Com o plano da família, o Elísio também escreve a mensagem para o atendimento, o RH ou o advogado e envia pelo seu Gmail, depois que você toca em <b>Confirmar e enviar</b>.</p>
-    <a class="btn" href="https://app.elisioapp.com.br/diagnostico">Começar pelo diagnóstico</a>
-    <p class="obs">No diagnóstico, responda que não tem acesso ao e-mail de quem faleceu, e o Elísio começa por ele.</p>
   </div>
   <div class="card chat" role="group" aria-label="Exemplo de conversa com o Elísio">
+    <svg class="cabeca" viewBox="-56 -94 126 114" role="img" aria-label="Elísio"><path d="M-24 2 C-8 8 10 8 24 2" stroke="#2a2523" fill="none" stroke-linecap="round" stroke-width="5"/><circle cx="24" cy="4" r="3.2" fill="none" stroke="#2a2523" stroke-width="2.4"/><path d="M-36 -62 C-44 -58 -46 -50 -42 -44 C-36 -48 -32 -54 -30 -60 Z" fill="#2a2523"/><circle cx="-6" cy="-40" r="34" fill="#2a2523"/><ellipse cx="38" cy="-32" rx="28" ry="23" fill="#2a2523"/><path d="M-4 -74 C-6 -84 4 -90 14 -86 C6 -84 2 -80 2 -72 Z" fill="#2a2523"/><path d="M-12 -68 C-38 -62 -52 -30 -48 -6 C-46 10 -30 16 -20 8 C-10 0 -4 -30 -6 -60 Z" fill="#2a2523"/><path d="M-6 -56 C-4 -30 -8 -6 -18 4 C-26 10 -36 9 -42 2" stroke="#fff" fill="none" stroke-linecap="round" stroke-width="3"/><path d="M13 -48 L17 -39 M25 -50 L29 -41" stroke="#fff" fill="none" stroke-linecap="round" stroke-width="4.8"/></svg>
+    <p class="b">Qual era o e-mail de quem faleceu?</p>
+    <div class="ops" role="group" aria-label="Escolha o provedor"><button type="button" data-prov="google" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg><span>Gmail</span></button><button type="button" data-prov="apple" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.762 4.29a6.51 6.51 0 0 0-5.669 3.332 3.571 3.571 0 0 0-1.558-.36 3.571 3.571 0 0 0-3.516 3A4.918 4.918 0 0 0 0 14.796a4.918 4.918 0 0 0 4.92 4.914 4.93 4.93 0 0 0 .617-.045h14.42c2.305-.272 4.041-2.258 4.043-4.589v-.009a4.594 4.594 0 0 0-3.727-4.508 6.51 6.51 0 0 0-6.511-6.27z"/></svg><span>iCloud</span></button><button type="button" data-prov="ms" aria-pressed="false"><span class="mono" aria-hidden="true">O</span><span>Outlook</span></button><button type="button" data-prov="yahoo" aria-pressed="false"><span class="mono" aria-hidden="true">Y!</span><span>Yahoo</span></button><button type="button" data-prov="uol" aria-pressed="false"><span class="mono" aria-hidden="true">UOL</span><span>UOL ou BOL</span></button><button type="button" data-prov="terra" aria-pressed="false"><span class="mono" aria-hidden="true">T</span><span>Terra</span></button><button type="button" data-prov="work" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg><span>Trabalho</span></button><button type="button" data-prov="ns" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span>Não sei</span></button></div>
+    <p class="b me" id="emResp">@gmail.com</p>
     <span class="who">Elísio</span>
-    <p class="b">Qual era o e-mail de quem faleceu? Pode escrever só o que vem depois do @.</p>
-    <div class="ops"><span>@gmail.com</span><span>@icloud.com</span><span>@hotmail ou @outlook</span><span>Não sei</span></div>
-    <p class="b me">@icloud.com</p>
-    <span class="who">Elísio</span>
-    <p class="b">A conta Apple tinha um contato de legado?</p>
-    <div class="ops"><span>Sim, fui eu e tenho a chave</span><span>Sim, foi outra pessoa</span><span>Não</span><span>Não sei</span></div>
+    <div class="b res" aria-live="polite"><p id="emIntro">Na conta Google, a família pode:</p><ul id="emRows"><li>Encerrar a conta <span class="pill ok">Formulário</span></li><li>Pedir saldos do Google Play <span class="pill ok">Formulário</span></li><li>Pedir o conteúdo <span class="pill late">Caso a caso</span></li></ul></div>
+  </div>
+  <div class="rest">
+    <h3 class="como">Como funciona</h3>
+    <ol class="passos">
+      <li><span class="n">1</span><div><b>Diga qual era o e-mail</b><p>Pode ser só o que vem depois do @.</p></div></li>
+      <li><span class="n">2</span><div><b>Separe o que a empresa pede</b><p>O Elísio lista os documentos de cada provedor e avisa quando é hora de um advogado.</p></div></li>
+      <li><span class="n">3</span><div><b>Envie pelo canal oficial</b><p>Você envia o pedido, ou o Elísio escreve e envia pelo seu Gmail depois que você toca em <b>Confirmar e enviar</b>.</p></div></li>
+    </ol>
+    <a class="btn" href="https://app.elisioapp.com.br/diagnostico">Começar pelo diagnóstico</a>
   </div>
 </div></section>
 
@@ -1005,6 +1023,21 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href="#diagnos
 
 <script>
 (()=>{const mq=matchMedia("(prefers-reduced-motion: reduce)");const svgs=[...document.querySelectorAll("#recursos .feature-mascot")];const sync=()=>svgs.forEach(svg=>{if(typeof svg.pauseAnimations!=="function")return;if(mq.matches){svg.setCurrentTime(3.8);svg.pauseAnimations();}else svg.unpauseAnimations();});sync();if(mq.addEventListener)mq.addEventListener("change",sync);else if(mq.addListener)mq.addListener(sync);})();
+</script>
+<script>/* seção do e-mail: cada provedor troca a resposta do Elísio */
+(()=>{const box=document.querySelector("#email .ops");if(!box)return;
+const D={google:["@gmail.com","Na conta Google, a família pode:",[["Encerrar a conta","Formulário","ok"],["Pedir saldos do Google Play","Formulário","ok"],["Pedir o conteúdo","Caso a caso","late"]]],
+apple:["@icloud.com","Na conta Apple, depende do contato de legado:",[["Com a chave de legado","Acesso por 3 anos","ok"],["Sem contato de legado","Ordem judicial","late"],["Encerrar a conta","Pelo site da Apple","wait"]]],
+ms:["@hotmail.com","Na conta Microsoft:",[["Acesso da família","Não existe","late"],["Conta parada","Encerra em 2 anos","wait"],["Pedir o conteúdo","Ordem judicial","late"]]],
+yahoo:["@yahoo.com","No Yahoo:",[["Pedidos do Brasil","Sem resposta","late"],["Contas dos EUA","Formulário","wait"]]],
+uol:["@uol.com.br","No UOL e no BOL:",[["Página para falecimento","Não tem","late"],["Pedido ao atendimento","Eu preparo","ok"]]],
+terra:["@terra.com.br","No Terra:",[["Página para falecimento","Não tem","late"],["Pedido ao atendimento","Eu preparo","ok"]]],
+work:["E-mail do trabalho","No e-mail do trabalho:",[["Dono da conta","A empresa","wait"],["Pedido ao RH","Eu preparo","ok"]]],
+ns:["Não sei","Tudo bem. Para descobrir:",[["Cartas e boletos","Olhe o remetente","wait"],["Celular de quem faleceu","Veja as contas","wait"]]]};
+const resp=document.getElementById("emResp"),intro=document.getElementById("emIntro"),rows=document.getElementById("emRows");
+box.addEventListener("click",e=>{const b=e.target.closest("button[data-prov]");if(!b)return;const d=D[b.dataset.prov];if(!d)return;
+box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+resp.textContent=d[0];intro.textContent=d[1];rows.replaceChildren(...d[2].map(r=>{const li=document.createElement("li"),p=document.createElement("span");p.className="pill "+r[2];p.textContent=r[1];li.append(r[0]+" ",p);return li}))})})();
 </script>
 </body>
 </html>
