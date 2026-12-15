@@ -508,8 +508,6 @@ main>section.why~section,main>section.why{background:#f1f2f3!important}
 @media(max-width:600px){.outline-wrap .dn{width:24px;height:24px}}
 /* plano família: deixar claro que é pagamento único */
 .plan .once{display:inline-block;margin-left:10px;padding:5px 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;letter-spacing:0;vertical-align:middle}
-.plan .per{font-size:18px;margin:4px 0 10px}
-.plan .per b{font-weight:700}
 /* nota manuscrita: um pouco maior no computador; no celular fica embaixo do card, então a seta aponta para cima */
 @media(min-width:961px){.hand{font-size:24px}.hand span{white-space:nowrap}}
 .hand .hm{display:none}
@@ -595,11 +593,10 @@ footer .fend::after{content:"\203A";font-size:22px;margin-left:10px}
 .chat .res ul{list-style:none;margin:0;padding:0}
 .chat .res li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #e0e0e0}
 .chat .res .pill.wait{background:var(--card)}
-.plan .preco{display:grid;gap:2px;margin:10px 0 4px}
+.plan .preco{display:grid;gap:2px;margin:10px 0 12px}
 .plan .preco .rot{font-size:15px;color:var(--muted)}
 .plan .preco .amt{margin:0;display:flex;align-items:baseline;gap:10px}
 .plan .preco .amt small{font-size:20px;font-weight:500;letter-spacing:0;color:var(--muted)}
-.plan .preco .tot{font-size:17px;font-weight:600}
 @media(max-width:960px){#email .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"eh" "chat" "rest";row-gap:28px}#email .chat{justify-self:stretch;width:100%}}
 @media(max-width:600px){#email h2{font-size:30px}#email .chat{padding:20px}#email .rest .btn{width:100%}}
 </style>
@@ -830,8 +827,7 @@ footer .fend::after{content:"\203A";font-size:22px;margin-left:10px}
   <div class="pricewrap">
     <div class="card plan">
       <div class="k muted">Plano da família <span class="once">Pagamento único</span></div>
-      <div class="preco"><span class="rot">cobrado à vista</span><div class="amt">R$&nbsp;8,08 <small>por mês</small></div><span class="tot">R$&nbsp;97 em pagamento único por CPF do falecido</span></div>
-      <p class="per"><b>Sem renovação automática.</b> Pix ou cartão.</p>
+      <div class="preco"><span class="rot">cobrado à vista</span><div class="amt">R$&nbsp;8,08 <small>por mês</small></div></div>
       <p class="muted">Se não servir, devolvemos o valor em até 7 dias.</p>
       <ul>
         <li>Linha do tempo de prazos</li><li>Checklist para achar bens e seguros</li><li>Simulador do ITCMD</li><li>Cofre de documentos</li><li>Roteiro para o e-mail de quem faleceu</li><li>Cancelamento das contas pelo app</li><li>Rastreio das respostas e reenvio</li><li>E-mails enviados pelo seu Gmail</li><li>Guias de legado digital</li><li>Relatório final em PDF</li>
