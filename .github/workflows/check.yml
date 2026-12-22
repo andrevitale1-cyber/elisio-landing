@@ -1,0 +1,15 @@
+name: check
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check: # exija este nome na proteção da branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: bash scripts/check.sh
